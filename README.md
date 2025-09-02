@@ -259,15 +259,28 @@ Use the test scenarios in `data/kollin-mock-users.json`:
 
 ## 🛠️ Development
 
+> **🎯 100% TypeScript Project**: All tools and scripts are written in TypeScript for better type safety, IntelliSense, and maintainability. No Python dependencies required!
+
 ### Setup
 ```bash
 pnpm install
 pnpm dev  # Start development server (TypeScript)
 ```
 
-### Code Quality
+### Available Commands
 ```bash
-pnpm lint        # Check and fix TypeScript/JavaScript issues
+# Development
+pnpm dev          # Start TypeScript development server
+pnpm serve        # Start simple HTTP server on port 8080
+pnpm serve-simple # Start simple HTTP server on port 3000
+
+# Email Tools
+pnpm send-email           # Send test email
+pnpm decode-email         # Decode quoted-printable HTML emails
+pnpm deploy-to-customerio # Deploy to Customer.io
+
+# Code Quality
+pnpm lint        # Check and fix TypeScript issues
 pnpm type-check  # Check TypeScript types without building
 pnpm build       # Build TypeScript to JavaScript
 pnpm format      # Format all files with Prettier

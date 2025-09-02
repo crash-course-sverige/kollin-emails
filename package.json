@@ -6,8 +6,9 @@
   "scripts": {
     "dev": "ts-node tools/dev-server.ts",
     "start": "ts-node tools/dev-server.ts",
-    "serve": "python3 -m http.server 8080",
-    "serve-simple": "python3 -m http.server 3000",
+    "serve": "npx http-server -p 8080 -c-1",
+    "serve-simple": "npx http-server -p 3000 -c-1",
+    "decode-email": "ts-node tools/decode-email.ts",
     "send-email": "ts-node tools/email-sender.ts",
     "send-welcome": "ts-node tools/email-sender.ts output/drafts/welcome-email-new-users.html",
     "send-welcome-liquid": "ts-node tools/email-sender.ts output/drafts/welcome-email-customerio-template.liquid",
@@ -38,7 +39,8 @@
     "@types/node": "^20.10.6",
     "@types/express": "^4.17.21",
     "@types/nodemailer": "^6.4.14",
-    "ts-node": "^10.9.2"
+    "ts-node": "^10.9.2",
+    "http-server": "^14.1.1"
   },
   "keywords": [
     "email",
