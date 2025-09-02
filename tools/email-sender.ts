@@ -4,20 +4,22 @@
  * Email Draft Sender for Kollin
  * Sends draft emails to kristofer@kollin.io for testing
  * 
- * Usage: node tools/email-sender.js [template-file] [user-data-file]
- * Example: node tools/email-sender.js output/drafts/welcome-email-new-users.html data/test-user.json
+ * Usage: ts-node tools/email-sender.ts [template-file] [user-data-file]
+ * Example: ts-node tools/email-sender.ts output/drafts/welcome-email-new-users.html data/test-user.json
  */
 
-const nodemailer = require('nodemailer');
-const fs = require('fs');
-const path = require('path');
-const Handlebars = require('handlebars');
+import nodemailer from 'nodemailer';
+import fs from 'fs';
+import path from 'path';
+import Handlebars from 'handlebars';
+import { config } from 'dotenv';
+import { PersonalizationData, EmailConfig } from '../types';
 
 // Load environment variables from .env file
-require('dotenv').config();
+config();
 
 // Register Handlebars helpers
-Handlebars.registerHelper('contains', function(str, substring) {
+Handlebars.registerHelper('contains', function(str: string, substring: string): boolean {
   if (typeof str === 'string' && typeof substring === 'string') {
     return str.includes(substring);
   }
@@ -45,11 +47,15 @@ const CONFIG = {
   subject: '[TEST] Kollin Email Draft'
 };
 
+interface UserData {
+  customer: PersonalizationData;
+}
+
 /**
  * Convert Liquid template to Handlebars template
  * Basic conversion for testing purposes
  */
-function liquidToHandlebars(liquidTemplate) {
+function liquidToHandlebars(liquidTemplate: string): string {
   let result = liquidTemplate;
   
   // Remove Liquid comments first
@@ -86,7 +92,7 @@ function liquidToHandlebars(liquidTemplate) {
 /**
  * Load and parse template file
  */
-function loadTemplate(templatePath) {
+function loadTemplate(templatePath: string): string {
   try {
     const fullPath = path.resolve(templatePath);
     const content = fs.readFileSync(fullPath, 'utf8');
@@ -102,7 +108,7 @@ function loadTemplate(templatePath) {
     console.log('📄 Loading HTML template...');
     return content;
   } catch (error) {
-    console.error('❌ Error loading template:', error.message);
+    console.error('❌ Error loading template:', (error as Error).message);
     process.exit(1);
   }
 }
@@ -110,7 +116,7 @@ function loadTemplate(templatePath) {
 /**
  * Load test user data
  */
-function loadUserData(dataPath) {
+function loadUserData(dataPath?: string): UserData {
   try {
     if (!dataPath) {
       // Default test user data
@@ -132,9 +138,9 @@ function loadUserData(dataPath) {
     
     const fullPath = path.resolve(dataPath);
     const content = fs.readFileSync(fullPath, 'utf8');
-    return JSON.parse(content);
+    return JSON.parse(content) as UserData;
   } catch (error) {
-    console.error('❌ Error loading user data:', error.message);
+    console.error('❌ Error loading user data:', (error as Error).message);
     console.log('📝 Using default test data...');
     return {
       customer: {
@@ -156,14 +162,14 @@ function loadUserData(dataPath) {
 /**
  * Create email transporter
  */
-function createTransporter() {
+function createTransporter(): nodemailer.Transporter {
   return nodemailer.createTransport(CONFIG.smtp);
 }
 
 /**
  * Send email
  */
-async function sendEmail(htmlContent, subject, userData) {
+async function sendEmail(htmlContent: string, subject: string, userData: UserData): Promise<nodemailer.SentMessageInfo> {
   try {
     const transporter = createTransporter();
     
@@ -176,7 +182,7 @@ async function sendEmail(htmlContent, subject, userData) {
     const compiledHtml = template(userData);
     
     // Email options
-    const mailOptions = {
+    const mailOptions: EmailConfig = {
       from: CONFIG.from,
       to: CONFIG.testEmail,
       subject: subject,
@@ -193,9 +199,9 @@ async function sendEmail(htmlContent, subject, userData) {
     
     return info;
   } catch (error) {
-    console.error('❌ Error sending email:', error.message);
+    console.error('❌ Error sending email:', (error as Error).message);
     
-    if (error.code === 'EAUTH') {
+    if ((error as any).code === 'EAUTH') {
       console.log('\n🔐 Authentication failed. Please check:');
       console.log('1. EMAIL_USER environment variable is set');
       console.log('2. EMAIL_PASS environment variable is set (use App Password for Gmail)');
@@ -209,17 +215,17 @@ async function sendEmail(htmlContent, subject, userData) {
 /**
  * Main function
  */
-async function main() {
+async function main(): Promise<void> {
   const args = process.argv.slice(2);
   
   if (args.length === 0) {
     console.log('📧 Kollin Email Draft Sender');
     console.log('');
-    console.log('Usage: node tools/email-sender.js [template-file] [user-data-file]');
+    console.log('Usage: ts-node tools/email-sender.ts [template-file] [user-data-file]');
     console.log('');
     console.log('Examples:');
-    console.log('  node tools/email-sender.js output/drafts/welcome-email-new-users.html');
-    console.log('  node tools/email-sender.js output/drafts/welcome-email-customerio-template.liquid data/test-user.json');
+    console.log('  ts-node tools/email-sender.ts output/drafts/welcome-email-new-users.html');
+    console.log('  ts-node tools/email-sender.ts output/drafts/welcome-email-customerio-template.liquid data/test-user.json');
     console.log('');
     console.log('Environment variables needed:');
     console.log('  EMAIL_USER - Your email address (e.g., your-email@gmail.com)');
@@ -257,4 +263,4 @@ if (require.main === module) {
   main().catch(console.error);
 }
 
-module.exports = { sendEmail, loadTemplate, loadUserData };
+export { sendEmail, loadTemplate, loadUserData };

@@ -9,11 +9,30 @@
  * 2. Update content programmatically via API
  */
 
-const fs = require('fs');
-const path = require('path');
+import fs from 'fs';
+import path from 'path';
+import { CustomerIOConfig, DeploymentResult } from '../types';
+
+interface TransactionalEmailData {
+  to: string;
+  subject: string;
+  body: string;
+  from?: string;
+}
+
+interface DeploymentOptions {
+  mode?: 'update' | 'send';
+  transactionalId?: string;
+  contentId?: string;
+  to?: string;
+  from?: string;
+}
 
 class CustomerIOAPI {
-  constructor(apiKey, region = 'us') {
+  private apiKey: string;
+  private baseURL: string;
+
+  constructor(apiKey: string, region: 'us' | 'eu' = 'us') {
     this.apiKey = apiKey;
     this.baseURL = region === 'eu' 
       ? 'https://api-eu.customer.io/v1' 
@@ -24,7 +43,7 @@ class CustomerIOAPI {
    * Update existing transactional email template content
    * Note: Template must already exist in Customer.io
    */
-  async updateTransactionalTemplate(transactionalId, contentId, htmlContent) {
+  async updateTransactionalTemplate(transactionalId: string, contentId: string, htmlContent: string): Promise<any> {
     const url = `${this.baseURL}/transactional/${transactionalId}/content/${contentId}`;
     
     try {
@@ -46,7 +65,7 @@ class CustomerIOAPI {
 
       return await response.json();
     } catch (error) {
-      console.error('❌ Failed to update template:', error.message);
+      console.error('❌ Failed to update template:', (error as Error).message);
       throw error;
     }
   }
@@ -55,7 +74,7 @@ class CustomerIOAPI {
    * Send transactional email with full HTML content
    * No template needed - sends complete email
    */
-  async sendTransactionalEmail(emailData) {
+  async sendTransactionalEmail(emailData: TransactionalEmailData): Promise<any> {
     const url = `${this.baseURL}/send/email`;
     
     try {
@@ -74,7 +93,7 @@ class CustomerIOAPI {
 
       return await response.json();
     } catch (error) {
-      console.error('❌ Failed to send email:', error.message);
+      console.error('❌ Failed to send email:', (error as Error).message);
       throw error;
     }
   }
@@ -82,7 +101,7 @@ class CustomerIOAPI {
   /**
    * Trigger existing broadcast campaign
    */
-  async triggerBroadcast(broadcastId, data = {}) {
+  async triggerBroadcast(broadcastId: string, data: Record<string, any> = {}): Promise<any> {
     const url = `${this.baseURL}/campaigns/${broadcastId}/triggers`;
     
     try {
@@ -105,7 +124,7 @@ class CustomerIOAPI {
 
       return await response.json();
     } catch (error) {
-      console.error('❌ Failed to trigger broadcast:', error.message);
+      console.error('❌ Failed to trigger broadcast:', (error as Error).message);
       throw error;
     }
   }
@@ -114,7 +133,7 @@ class CustomerIOAPI {
 /**
  * Deploy email template to Customer.io
  */
-async function deployEmail(filePath, options = {}) {
+async function deployEmail(filePath: string, options: DeploymentOptions = {}): Promise<DeploymentResult | void> {
   try {
     // Read email file
     const fullPath = path.resolve(filePath);
@@ -148,7 +167,11 @@ async function deployEmail(filePath, options = {}) {
         htmlContent
       );
       console.log('✅ Template updated successfully!');
-      return result;
+      return {
+        success: true,
+        templateId: options.transactionalId,
+        message: 'Template updated successfully'
+      };
       
     } else if (options.mode === 'send' && options.to) {
       // Send as transactional email
@@ -160,23 +183,31 @@ async function deployEmail(filePath, options = {}) {
         from: options.from || 'hello@kollin.se'
       });
       console.log('✅ Email sent successfully!');
-      return result;
+      return {
+        success: true,
+        message: `Email sent to ${options.to}`
+      };
       
     } else {
       // Show available options
       console.log('\n📋 AVAILABLE DEPLOYMENT OPTIONS:\n');
       console.log('1. UPDATE EXISTING TEMPLATE:');
-      console.log('   node customerio-api-deploy.js email.liquid --mode=update --transactional-id=123 --content-id=456');
+      console.log('   ts-node customerio-api-deploy.ts email.liquid --mode=update --transactional-id=123 --content-id=456');
       console.log('\n2. SEND AS TRANSACTIONAL EMAIL:');
-      console.log('   node customerio-api-deploy.js email.liquid --mode=send --to=test@example.com');
+      console.log('   ts-node customerio-api-deploy.ts email.liquid --mode=send --to=test@example.com');
       console.log('\n3. MANUAL UPLOAD (Recommended for new templates):');
-      console.log('   - Copy content with: node deploy-to-customerio.js email.liquid');
+      console.log('   - Copy content with: ts-node deploy-to-customerio.ts email.liquid');
       console.log('   - Paste in Customer.io Design Studio');
       console.log('\n💡 For new email templates, use the manual upload method first!');
     }
     
   } catch (error) {
-    console.error('❌ Deployment failed:', error.message);
+    console.error('❌ Deployment failed:', (error as Error).message);
+    return {
+      success: false,
+      message: (error as Error).message,
+      errors: [(error as Error).message]
+    };
   }
 }
 
@@ -186,7 +217,7 @@ if (require.main === module) {
   const filePath = args[0];
   
   if (!filePath) {
-    console.log('Usage: node customerio-api-deploy.js <email-file> [options]');
+    console.log('Usage: ts-node customerio-api-deploy.ts <email-file> [options]');
     console.log('\nOptions:');
     console.log('  --mode=update          Update existing template');
     console.log('  --mode=send            Send as transactional email');
@@ -194,17 +225,18 @@ if (require.main === module) {
     console.log('  --content-id=X         Content ID (for update mode)');
     console.log('  --to=email@domain.com  Recipient (for send mode)');
     console.log('  --from=email@domain.com Sender (optional)');
-    return;
+    process.exit(0);
   }
   
   // Parse options
-  const options = {};
+  const options: DeploymentOptions = {};
   args.slice(1).forEach(arg => {
     const [key, value] = arg.replace('--', '').split('=');
-    options[key.replace('-', '_')] = value;
+    const normalizedKey = key.replace('-', '_') as keyof DeploymentOptions;
+    (options as any)[normalizedKey] = value;
   });
   
   deployEmail(filePath, options);
 }
 
-module.exports = { CustomerIOAPI, deployEmail };
+export { CustomerIOAPI, deployEmail };

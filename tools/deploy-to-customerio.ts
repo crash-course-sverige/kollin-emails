@@ -6,10 +6,15 @@
  * This script helps prepare your local email templates for Customer.io upload
  */
 
-const fs = require('fs');
-const path = require('path');
+import fs from 'fs';
+import path from 'path';
 
-function deployEmail(filePath) {
+interface EmailMetadata {
+  subject?: string;
+  preheader?: string;
+}
+
+function deployEmail(filePath: string): void {
   try {
     const fullPath = path.resolve(filePath);
     const content = fs.readFileSync(fullPath, 'utf8');
@@ -43,17 +48,17 @@ function deployEmail(filePath) {
     console.log('6. Test and deploy!\n');
     
   } catch (error) {
-    console.error('❌ Error reading file:', error.message);
+    console.error('❌ Error reading file:', (error as Error).message);
   }
 }
 
 // CLI usage
 const filePath = process.argv[2];
 if (!filePath) {
-  console.log('Usage: node deploy-to-customerio.js <email-file>');
-  console.log('Example: node deploy-to-customerio.js output/drafts/welcome-email-customerio-template.liquid');
+  console.log('Usage: ts-node deploy-to-customerio.ts <email-file>');
+  console.log('Example: ts-node deploy-to-customerio.ts output/drafts/welcome-email-customerio-template.liquid');
 } else {
   deployEmail(filePath);
 }
 
-module.exports = { deployEmail };
+export { deployEmail };

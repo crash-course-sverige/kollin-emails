@@ -7,21 +7,31 @@
  * by sending emails to their import address
  */
 
-const nodemailer = require('nodemailer');
-const fs = require('fs');
-const path = require('path');
-require('dotenv').config();
+import nodemailer from 'nodemailer';
+import fs from 'fs';
+import path from 'path';
+import { config } from 'dotenv';
+import { EmailConfig } from '../types';
+
+config();
+
+interface ImportOptions {
+  subject?: string;
+  preheader?: string;
+}
 
 class CustomerIOEmailImporter {
+  private transporter!: nodemailer.Transporter;
+
   constructor() {
     this.setupTransporter();
   }
 
-  setupTransporter() {
+  private setupTransporter(): void {
     // Use environment variables for email configuration
     this.transporter = nodemailer.createTransport({
       host: process.env.EMAIL_HOST || 'smtp.gmail.com',
-      port: process.env.EMAIL_PORT || 587,
+      port: parseInt(process.env.EMAIL_PORT || '587'),
       secure: false,
       auth: {
         user: process.env.EMAIL_USER,
@@ -33,7 +43,7 @@ class CustomerIOEmailImporter {
   /**
    * Import email template to Customer.io by sending to import address
    */
-  async importEmail(filePath, importAddress, options = {}) {
+  async importEmail(filePath: string, importAddress: string, options: ImportOptions = {}): Promise<nodemailer.SentMessageInfo> {
     try {
       // Read email file
       const fullPath = path.resolve(filePath);
@@ -58,8 +68,8 @@ class CustomerIOEmailImporter {
       console.log('📮 Import Address:', importAddress);
       
       // Prepare email for import
-      const emailOptions = {
-        from: process.env.EMAIL_USER,
+      const emailOptions: EmailConfig & { headers?: Record<string, string> } = {
+        from: process.env.EMAIL_USER || '',
         to: importAddress,
         subject: subject,
         html: htmlContent,
@@ -88,7 +98,7 @@ class CustomerIOEmailImporter {
       return result;
       
     } catch (error) {
-      console.error('❌ Import failed:', error.message);
+      console.error('❌ Import failed:', (error as Error).message);
       throw error;
     }
   }
@@ -97,7 +107,7 @@ class CustomerIOEmailImporter {
    * Get workspace import address from Customer.io
    * Note: This would need to be retrieved manually from Customer.io UI
    */
-  getImportInstructions() {
+  getImportInstructions(): void {
     console.log('\n📋 HOW TO GET YOUR IMPORT ADDRESS:\n');
     console.log('1. Go to Customer.io Design Studio');
     console.log('2. Click "Import" button');
@@ -113,14 +123,14 @@ class CustomerIOEmailImporter {
   /**
    * Validate email configuration
    */
-  async validateConfig() {
+  async validateConfig(): Promise<boolean> {
     try {
       console.log('🔍 Validating email configuration...');
       await this.transporter.verify();
       console.log('✅ Email configuration is valid');
       return true;
     } catch (error) {
-      console.error('❌ Email configuration error:', error.message);
+      console.error('❌ Email configuration error:', (error as Error).message);
       console.log('\n💡 Check your .env file:');
       console.log('EMAIL_USER=your-email@gmail.com');
       console.log('EMAIL_PASS=your-app-password');
@@ -132,7 +142,7 @@ class CustomerIOEmailImporter {
 /**
  * Deploy email template via Customer.io import
  */
-async function deployViaImport(filePath, importAddress) {
+async function deployViaImport(filePath: string, importAddress?: string): Promise<void> {
   try {
     const importer = new CustomerIOEmailImporter();
     
@@ -151,7 +161,7 @@ async function deployViaImport(filePath, importAddress) {
     await importer.importEmail(filePath, importAddress);
     
   } catch (error) {
-    console.error('❌ Deployment failed:', error.message);
+    console.error('❌ Deployment failed:', (error as Error).message);
   }
 }
 
@@ -162,20 +172,20 @@ if (require.main === module) {
   const importAddress = args[1];
   
   if (!filePath) {
-    console.log('Usage: node email-import-deploy.js <email-file> [import-address]');
+    console.log('Usage: ts-node email-import-deploy.ts <email-file> [import-address]');
     console.log('\nExamples:');
     console.log('  # Get import instructions');
-    console.log('  node email-import-deploy.js welcome-email.liquid');
+    console.log('  ts-node email-import-deploy.ts welcome-email.liquid');
     console.log('');
     console.log('  # Import to workspace');
-    console.log('  node email-import-deploy.js welcome-email.liquid db3f294e-ab35-4616-9ab3-51d60447414e@import.customer.io');
+    console.log('  ts-node email-import-deploy.ts welcome-email.liquid db3f294e-ab35-4616-9ab3-51d60447414e@import.customer.io');
     console.log('');
     console.log('  # Import to specific folder');
-    console.log('  node email-import-deploy.js welcome-email.liquid folder-uuid@import.customer.io');
-    return;
+    console.log('  ts-node email-import-deploy.ts welcome-email.liquid folder-uuid@import.customer.io');
+    process.exit(0);
   }
   
   deployViaImport(filePath, importAddress);
 }
 
-module.exports = { CustomerIOEmailImporter, deployViaImport };
+export { CustomerIOEmailImporter, deployViaImport };

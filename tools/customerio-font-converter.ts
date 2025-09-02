@@ -6,10 +6,16 @@
  * Converts standard font styles to Customer.io Design Studio component syntax
  */
 
-const fs = require('fs');
-const path = require('path');
+import fs from 'fs';
+import path from 'path';
+
+interface FontMappings {
+  [key: string]: string;
+}
 
 class CustomerIOFontConverter {
+  private fontMappings: FontMappings;
+
   constructor() {
     // Customer.io font mappings
     this.fontMappings = {
@@ -23,7 +29,7 @@ class CustomerIOFontConverter {
   /**
    * Convert inline font styles to Customer.io components
    */
-  convertFontStyles(htmlContent) {
+  convertFontStyles(htmlContent: string): string {
     let converted = htmlContent;
 
     // Convert h1-h6 tags with font styles
@@ -54,7 +60,7 @@ class CustomerIOFontConverter {
   /**
    * Extract font-weight from style string
    */
-  extractFontWeight(style) {
+  private extractFontWeight(style: string): string {
     const weightMatch = style.match(/font-weight:\s*(\d+|bold|normal)/i);
     if (weightMatch) {
       const weight = weightMatch[1].toLowerCase();
@@ -68,7 +74,7 @@ class CustomerIOFontConverter {
   /**
    * Extract and convert font-family to Customer.io format
    */
-  extractAndConvertFontFamily(style) {
+  private extractAndConvertFontFamily(style: string): string {
     const familyMatch = style.match(/font-family:\s*([^;]+)/i);
     if (familyMatch) {
       const fontFamily = familyMatch[1].toLowerCase();
@@ -91,7 +97,7 @@ class CustomerIOFontConverter {
   /**
    * Convert email template file
    */
-  convertFile(inputPath, outputPath = null) {
+  convertFile(inputPath: string, outputPath?: string): string {
     try {
       const content = fs.readFileSync(inputPath, 'utf8');
       const converted = this.convertFontStyles(content);
@@ -103,7 +109,7 @@ class CustomerIOFontConverter {
       return finalPath;
       
     } catch (error) {
-      console.error('❌ Conversion failed:', error.message);
+      console.error('❌ Conversion failed:', (error as Error).message);
       throw error;
     }
   }
@@ -116,14 +122,14 @@ if (require.main === module) {
   const outputFile = args[1];
   
   if (!inputFile) {
-    console.log('Usage: node customerio-font-converter.js <input-file> [output-file]');
+    console.log('Usage: ts-node customerio-font-converter.ts <input-file> [output-file]');
     console.log('\nExample:');
-    console.log('  node customerio-font-converter.js welcome-email.liquid welcome-email-customerio.liquid');
-    return;
+    console.log('  ts-node customerio-font-converter.ts welcome-email.liquid welcome-email-customerio.liquid');
+    process.exit(0);
   }
   
   const converter = new CustomerIOFontConverter();
   converter.convertFile(inputFile, outputFile);
 }
 
-module.exports = { CustomerIOFontConverter };
+export { CustomerIOFontConverter };
