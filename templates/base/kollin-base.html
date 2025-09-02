@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="sv" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="x-apple-disable-message-reformatting">
+    <meta name="format-detection" content="telephone=no,address=no,email=no,date=no,url=no">
+    <meta name="color-scheme" content="light dark">
+    <meta name="supported-color-schemes" content="light dark">
+    <title>{{ email_title | default: "Kollin - Din studieplattform" }}</title>
+
+    <!--[if gte mso 9]>
+    <xml>
+        <o:OfficeDocumentSettings>
+        <o:AllowPNG/>
+        <o:PixelsPerInch>96</o:PixelsPerInch>
+        </o:OfficeDocumentSettings>
+    </xml>
+    <![endif]-->
+
+    <!-- Web Font -->
+    <!--[if !mso]><!-->
+    <link rel="stylesheet" href="https://use.typekit.net/vai5tab.css" />
+    <!--<![endif]-->
+
+    <!-- CSS Reset & Kollin Brand Styles -->
+    <style>
+        :root { color-scheme: light dark; supported-color-schemes: light dark; }
+        html, body { margin: 0 auto !important; padding: 0 !important; height: 100% !important; width: 100% !important; }
+        * { -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; }
+        div[style*="margin: 16px 0"] { margin: 0 !important; }
+        #MessageViewBody, #MessageWebViewDiv{ width: 100% !important; }
+        table, td { mso-table-lspace: 0pt !important; mso-table-rspace: 0pt !important; }
+        table { border-spacing: 0 !important; border-collapse: collapse !important; table-layout: fixed !important; margin: 0 auto !important; }
+        img { -ms-interpolation-mode:bicubic; }
+        a { text-decoration: none; }
+
+        /* Kollin Brand Colors */
+        :root {
+            --kollin-burgundy: #2A0205;
+            --kollin-burgundy-dark: #110102;
+            --bloody-mary: #FA1C0C;
+            --bloody-mary-dark: #E21001;
+            --bordeaux: #86002A;
+            --aperol: #E7552B;
+            --gray-25: #FCFCFD;
+            --gray-50: #F9FAFB;
+            --success-500: #12B76A;
+            --border-color: #EBEBED;
+        }
+
+        /* Font Family */
+        body, table, td, p, h1, h2, h3, h4, h5, h6 {
+            font-family: 'proxima-nova', 'Proxima Nova', 'Helvetica Neue', Arial, sans-serif !important;
+        }
+
+        /* Kollin Button Styles */
+        .kollin-cta-button {
+            background-color: var(--bloody-mary) !important;
+            border: 2px solid var(--bloody-mary) !important;
+            border-radius: 8px !important;
+            color: #ffffff !important;
+            font-weight: 600 !important;
+            padding: 12px 24px !important;
+            text-decoration: none !important;
+            display: inline-block !important;
+        }
+
+        .kollin-secondary-button {
+            background-color: var(--bordeaux) !important;
+            border: 2px solid var(--bordeaux) !important;
+            border-radius: 8px !important;
+            color: #ffffff !important;
+            font-weight: 600 !important;
+            padding: 12px 24px !important;
+            text-decoration: none !important;
+            display: inline-block !important;
+        }
+
+        /* Mobile Responsive */
+        @media screen and (max-width: 480px) {
+            .stack-column, .stack-column-center { display: block !important; width: 100% !important; max-width: 100% !important; direction: ltr !important; }
+            .stack-column-center { text-align: center !important; }
+            .center-on-narrow { text-align: center !important; display: block !important; margin-left: auto !important; margin-right: auto !important; float: none !important; }
+            table.center-on-narrow { display: inline-block !important; }
+            .email-container p { font-size: 16px !important; line-height: 24px !important; }
+            h1 { font-size: 28px !important; line-height: 36px !important; }
+            h2 { font-size: 24px !important; line-height: 32px !important; }
+            h3 { font-size: 20px !important; line-height: 28px !important; }
+            .footer p { font-size: 12px !important; }
+            .content-container, .cta-container { padding: 32px 20px !important; }
+            .parent-container { padding: 20px 20px 20px 20px !important; }
+            .mobile-hide { display: none; }
+        }
+
+        /* Dark Mode Styles */
+        @media (prefers-color-scheme: dark) {
+            .email-bg { background: #0d1117 !important; }
+            .darkmode-bg { background: #0d1117 !important; }
+            .content-container { background: #21262D !important; }
+            .cta-container { background: var(--bordeaux) !important; }
+            h1, h2, h3, strong, .strong { color: #ffffff !important; }
+            p, li, .darkmode-text { color: #8B949E !important; }
+            .email-container a:not([class]) { color: #96D0FF !important; }
+            .darkmode-fullbleed-bg { background-color: #0d1117 !important; }
+            hr { background: #59636e !important; color: #59636e !important; }
+            .kollin-logo-dark { display: block !important; }
+            .kollin-logo-light { display: none !important; }
+        }
+
+        /* Light Mode Logo Display */
+        .kollin-logo-dark { display: none; }
+        .kollin-logo-light { display: block; }
+    </style>
+</head>
+<body width="100%" style="margin: 0; padding: 0 !important; mso-line-height-rule: exactly; background-color: #ffffff;" class="email-bg">
+  <center role="article" aria-roledescription="email" lang="sv" style="width: 100%; background-color: #ffffff;" class="email-bg">
+    <!--[if mso | IE]>
+    <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #ffffff;" class="email-bg">
+    <tr>
+    <td>
+    <![endif]-->
+        <!-- Visually Hidden Preheader Text -->
+        <div style="max-height:0; overflow:hidden; mso-hide:all;" aria-hidden="true">
+            {{ preheader_text | default: "Nya uppdateringar från Kollin - Din svenska studieplattform" }}
+        </div>
+        <div style="display: none; font-size: 1px; line-height: 1px; max-height: 0px; max-width: 0px; opacity: 0; overflow: hidden; mso-hide: all; font-family: 'proxima-nova', sans-serif;">
+            &zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;
+        </div>
+
+        <div style="max-width: 640px; margin: 0 auto;" class="email-container">
+            <!--[if mso]>
+            <table align="center" role="presentation" cellspacing="0" cellpadding="0" border="0" width="680">
+            <tr>
+            <td>
+            <![endif]-->
+
+            <!-- Email Body -->
+            <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="margin: auto;">
+
+                <!-- HEADER COMPONENT -->
+                {% include 'header' %}
+
+                <!-- MAIN CONTENT -->
+                {{ email_content }}
+
+                <!-- FOOTER COMPONENT -->
+                {% include 'footer' %}
+
+            </table>
+
+            <!--[if mso]>
+            </td>
+            </tr>
+            </table>
+            <![endif]-->
+        </div>
+
+    <!--[if mso | IE]>
+    </td>
+    </tr>
+    </table>
+    <![endif]-->
+    </center>
+</body>
+</html>

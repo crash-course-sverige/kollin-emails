@@ -1,0 +1,268 @@
+<!-- 
+KOLLIN WELCOME EMAIL - Customer.io Template
+Subject Line: Välkommen till Kollin, {{ customer.first_name | default: "student" }}! 🎓
+Preheader: Din AI-studieassistent väntar på dig
+-->
+
+<!-- Email Container -->
+<table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color: #F9FAFB;">
+  <tr>
+    <td align="center" style="padding: 20px 0;">
+      
+      <!-- Main Email Table -->
+      <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="640" style="max-width: 640px; background-color: #ffffff; border-radius: 12px; overflow: hidden;">
+        
+        <!-- Header Section -->
+        <tr>
+          <td style="background: linear-gradient(135deg, #2A0205 0%, #110102 100%); padding: 60px 40px; text-align: center; position: relative;">
+            
+            <!-- Logo -->
+            <img src="https://kollin.se/assets/logo-white.svg" alt="Kollin" width="120" height="40" style="display: block; margin: 0 auto 20px auto;">
+            
+            <!-- Header Text -->
+            <h1 style="color: #ffffff; font-size: 36px; font-weight: 600; margin: 0; font-family: 'proxima-nova', 'Proxima Nova', 'Helvetica Neue', Arial, sans-serif;">
+              Välkommen till Kollin!
+            </h1>
+            <p style="color: rgba(255, 255, 255, 0.9); font-size: 18px; margin: 10px 0 0 0; font-family: 'proxima-nova', 'Proxima Nova', 'Helvetica Neue', Arial, sans-serif;">
+              Sveriges smartaste studieplattform
+            </p>
+            
+          </td>
+        </tr>
+        
+        <!-- Main Content -->
+        <tr>
+          <td style="padding: 40px;">
+            
+            <!-- Personalized Greeting -->
+            <p style="font-size: 18px; color: #2A0205; font-weight: 600; margin: 0 0 20px 0; font-family: 'proxima-nova', 'Proxima Nova', 'Helvetica Neue', Arial, sans-serif;">
+              Hej {% if customer.first_name %}{{ customer.first_name }}{% else %}student{% endif %}!
+            </p>
+            
+            <!-- Introduction with Personalization -->
+            <p style="font-size: 16px; line-height: 28px; color: #575f6a; margin: 0 0 30px 0; font-family: 'proxima-nova', 'Proxima Nova', 'Helvetica Neue', Arial, sans-serif;">
+              Välkommen till Kollin! Vi är glada att du valt att förbättra dina studier med oss.
+              <br><br>
+              {% if customer.school_name and customer.program_name %}
+              Som {{ customer.program_name }}-student på {{ customer.school_name }} kommer du att märka att våra verktyg är specialanpassade för svenska universitetskurser.
+              {% elsif customer.school_name %}
+              Som student på {{ customer.school_name }} kommer du att uppskatta våra verktyg som är anpassade för svenska universitet.
+              {% else %}
+              Som universitetsstudent i Sverige har vi skapat verktyg som passar just dina behov.
+              {% endif %}
+            </p>
+            
+            <!-- Value Proposition Box -->
+            <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color: #FCFCFD; border-radius: 12px; border-left: 4px solid #FA1C0C;">
+              <tr>
+                <td style="padding: 30px;">
+                  <h3 style="color: #2A0205; font-size: 20px; font-weight: 600; margin: 0 0 20px 0; font-family: 'proxima-nova', 'Proxima Nova', 'Helvetica Neue', Arial, sans-serif;">
+                    Vad gör Kollin unikt?
+                  </h3>
+                  
+                  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                    <tr>
+                      <td style="padding: 8px 0; font-size: 16px; line-height: 24px; color: #575f6a; font-family: 'proxima-nova', 'Proxima Nova', 'Helvetica Neue', Arial, sans-serif;">
+                        ✨ <strong>AI-studieassistent</strong> som förstår svenska universitetskurser
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style="padding: 8px 0; font-size: 16px; line-height: 24px; color: #575f6a; font-family: 'proxima-nova', 'Proxima Nova', 'Helvetica Neue', Arial, sans-serif;">
+                        ✨ <strong>Personliga studiestrategier</strong> baserade på din studietakt
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style="padding: 8px 0; font-size: 16px; line-height: 24px; color: #575f6a; font-family: 'proxima-nova', 'Proxima Nova', 'Helvetica Neue', Arial, sans-serif;">
+                        ✨ <strong>Studiegrupper</strong> med studenter från ditt program
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style="padding: 8px 0; font-size: 16px; line-height: 24px; color: #575f6a; font-family: 'proxima-nova', 'Proxima Nova', 'Helvetica Neue', Arial, sans-serif;">
+                        ✨ <strong>Framstegsanalys</strong> som hjälper dig nå dina mål
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style="padding: 8px 0; font-size: 16px; line-height: 24px; color: #575f6a; font-family: 'proxima-nova', 'Proxima Nova', 'Helvetica Neue', Arial, sans-serif;">
+                        ✨ <strong>24/7 tillgänglighet</strong> när du behöver hjälp som mest
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+            
+            <!-- CTA Section -->
+            <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="margin: 40px 0;">
+              <tr>
+                <td style="background: linear-gradient(135deg, #FA1C0C 0%, #E21001 100%); border-radius: 12px; padding: 30px; text-align: center;">
+                  <p style="color: #ffffff; font-size: 18px; font-weight: 600; margin: 0 0 20px 0; font-family: 'proxima-nova', 'Proxima Nova', 'Helvetica Neue', Arial, sans-serif;">
+                    Redo att förbättra dina studieresultat?
+                  </p>
+                  <a href="https://kollin.se/onboarding/start?utm_source=email&utm_campaign=welcome&utm_medium=cta" 
+                     style="display: inline-block; background-color: #ffffff; color: #FA1C0C; font-weight: 600; font-size: 16px; padding: 14px 28px; border-radius: 8px; text-decoration: none; border: 2px solid #ffffff; font-family: 'proxima-nova', 'Proxima Nova', 'Helvetica Neue', Arial, sans-serif;">
+                    Kom igång nu (2 minuter)
+                  </a>
+                </td>
+              </tr>
+            </table>
+            
+            <!-- Next Steps -->
+            <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color: #F9FAFB; border-radius: 12px;">
+              <tr>
+                <td style="padding: 30px;">
+                  <h3 style="color: #2A0205; font-size: 18px; font-weight: 600; margin: 0 0 20px 0; font-family: 'proxima-nova', 'Proxima Nova', 'Helvetica Neue', Arial, sans-serif;">
+                    Vad händer härnäst?
+                  </h3>
+                  
+                  <!-- Step 1 -->
+                  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="margin-bottom: 15px;">
+                    <tr>
+                      <td width="24" style="vertical-align: top; padding-top: 2px;">
+                        <div style="background-color: #FA1C0C; color: #ffffff; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 12px; text-align: center; line-height: 24px; font-family: 'proxima-nova', 'Proxima Nova', 'Helvetica Neue', Arial, sans-serif;">1</div>
+                      </td>
+                      <td style="padding-left: 15px; font-size: 14px; color: #575f6a; font-family: 'proxima-nova', 'Proxima Nova', 'Helvetica Neue', Arial, sans-serif;">
+                        <strong>Idag:</strong> Slutför din profil och sätt dina studiemål (2 min)
+                      </td>
+                    </tr>
+                  </table>
+                  
+                  <!-- Step 2 -->
+                  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="margin-bottom: 15px;">
+                    <tr>
+                      <td width="24" style="vertical-align: top; padding-top: 2px;">
+                        <div style="background-color: #FA1C0C; color: #ffffff; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 12px; text-align: center; line-height: 24px; font-family: 'proxima-nova', 'Proxima Nova', 'Helvetica Neue', Arial, sans-serif;">2</div>
+                      </td>
+                      <td style="padding-left: 15px; font-size: 14px; color: #575f6a; font-family: 'proxima-nova', 'Proxima Nova', 'Helvetica Neue', Arial, sans-serif;">
+                        <strong>Imorgon:</strong> Träffa din personliga AI-studieassistent
+                      </td>
+                    </tr>
+                  </table>
+                  
+                  <!-- Step 3 -->
+                  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="margin-bottom: 15px;">
+                    <tr>
+                      <td width="24" style="vertical-align: top; padding-top: 2px;">
+                        <div style="background-color: #FA1C0C; color: #ffffff; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 12px; text-align: center; line-height: 24px; font-family: 'proxima-nova', 'Proxima Nova', 'Helvetica Neue', Arial, sans-serif;">3</div>
+                      </td>
+                      <td style="padding-left: 15px; font-size: 14px; color: #575f6a; font-family: 'proxima-nova', 'Proxima Nova', 'Helvetica Neue', Arial, sans-serif;">
+                        <strong>Dag 3:</strong> Genomför din första framgångsrika studiesession
+                      </td>
+                    </tr>
+                  </table>
+                  
+                  <!-- Step 4 -->
+                  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                    <tr>
+                      <td width="24" style="vertical-align: top; padding-top: 2px;">
+                        <div style="background-color: #FA1C0C; color: #ffffff; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 12px; text-align: center; line-height: 24px; font-family: 'proxima-nova', 'Proxima Nova', 'Helvetica Neue', Arial, sans-serif;">4</div>
+                      </td>
+                      <td style="padding-left: 15px; font-size: 14px; color: #575f6a; font-family: 'proxima-nova', 'Proxima Nova', 'Helvetica Neue', Arial, sans-serif;">
+                        <strong>Dag 5:</strong> Anslut till studiegrupper med andra studenter
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+            
+            <!-- Program-Specific Content -->
+            {% if customer.program_name contains "ingenjör" %}
+            <p style="font-size: 16px; line-height: 28px; color: #575f6a; margin: 30px 0; padding: 20px; background-color: #F0F9FF; border-radius: 8px; border-left: 4px solid #0EA5E9; font-family: 'proxima-nova', 'Proxima Nova', 'Helvetica Neue', Arial, sans-serif;">
+              <strong>För ingenjörsstudenter:</strong> Våra AI-algoritmer hjälper dig att behärska komplexa matematiska koncept och tekniska problem. Många KTH- och Chalmers-studenter har redan förbättrat sina betyg med 1-2 steg.
+            </p>
+            {% elsif customer.program_name contains "psykologi" %}
+            <p style="font-size: 16px; line-height: 28px; color: #575f6a; margin: 30px 0; padding: 20px; background-color: #FDF4FF; border-radius: 8px; border-left: 4px solid #A855F7; font-family: 'proxima-nova', 'Proxima Nova', 'Helvetica Neue', Arial, sans-serif;">
+              <strong>För psykologistudenter:</strong> Vår AI-assistent hjälper dig att förstå komplexa teorier, memorera forskningsresultat och koppla samman olika psykologiska perspektiv.
+            </p>
+            {% elsif customer.program_name contains "medicin" or customer.program_name contains "läkar" %}
+            <p style="font-size: 16px; line-height: 28px; color: #575f6a; margin: 30px 0; padding: 20px; background-color: #F0FDF4; border-radius: 8px; border-left: 4px solid #22C55E; font-family: 'proxima-nova', 'Proxima Nova', 'Helvetica Neue', Arial, sans-serif;">
+              <strong>För medicinstudenter:</strong> Specialanpassade verktyg för att memorera anatomiska termer, förstå patofysiologi och förbereda dig för kliniska situationer.
+            </p>
+            {% endif %}
+            
+            <!-- Closing Message -->
+            <p style="font-size: 16px; line-height: 28px; color: #575f6a; margin: 30px 0 0 0; font-family: 'proxima-nova', 'Proxima Nova', 'Helvetica Neue', Arial, sans-serif;">
+              Vi är här för att stötta dig genom hela din studieresa. Om du har några frågor, tveka inte att höra av dig!
+              <br><br>
+              Lycka till med dina studier!<br>
+              <strong style="color: #2A0205;">Kollin-teamet</strong>
+            </p>
+            
+          </td>
+        </tr>
+        
+        <!-- Footer -->
+        <tr>
+          <td style="background-color: #F9FAFB; border-radius: 34px; padding: 40px; text-align: center; font-size: 12px; color: #575f6a; font-family: 'proxima-nova', 'Proxima Nova', 'Helvetica Neue', Arial, sans-serif;">
+            
+            <!-- Social Links -->
+            <p style="margin: 0 0 24px 0;">
+              <a href="https://twitter.com/kollinse" style="text-decoration: none; margin: 0 10px; color: #86002A;">Twitter</a>
+              <a href="https://linkedin.com/company/kollinse" style="text-decoration: none; margin: 0 10px; color: #86002A;">LinkedIn</a>
+              <a href="https://instagram.com/kollinse" style="text-decoration: none; margin: 0 10px; color: #86002A;">Instagram</a>
+            </p>
+
+            <!-- Links -->
+            <p style="margin: 0 0 6px 0;">
+              <a href="https://kollin.se/login" style="color: #86002A; text-decoration: none;">Logga in på Kollin</a>
+              <span>&nbsp;•&nbsp;</span>
+              <a href="https://kollin.se/unsubscribe" style="color: #86002A; text-decoration: none;">Avsluta prenumeration</a>
+            </p>
+
+            <p style="margin: 0 0 6px 0;">
+              <a href="https://kollin.se/privacy" style="color: #86002A; text-decoration: none;">Integritetspolicy</a>
+              <span>&nbsp;•&nbsp;</span>
+              <a href="https://kollin.se/terms" style="color: #86002A; text-decoration: none;">Användarvillkor</a>
+              <span>&nbsp;•&nbsp;</span>
+              <a href="mailto:contact@kollin.io" style="color: #86002A; text-decoration: none;">Kontakta oss</a>
+            </p>
+
+            <!-- Company Information -->
+            <p style="margin: 0 0 6px 0;">
+              Crash Course Sverige AB • Org.nr: 559039-3483<br>
+              St Göransgatan 63, 112 38 Stockholm
+            </p>
+
+            <p style="margin: 0;">
+              Du får detta meddelande eftersom du registrerade dig på Kollin.
+            </p>
+            
+          </td>
+        </tr>
+        
+      </table>
+      
+    </td>
+  </tr>
+</table>
+
+<!-- Mobile Styles -->
+<style>
+  @media screen and (max-width: 480px) {
+    .email-container {
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+    
+    .header-padding {
+      padding: 40px 20px !important;
+    }
+    
+    .content-padding {
+      padding: 20px !important;
+    }
+    
+    .header-title {
+      font-size: 28px !important;
+    }
+    
+    .value-props-padding,
+    .next-steps-padding {
+      padding: 20px !important;
+    }
+    
+    .cta-section-padding {
+      padding: 20px !important;
+    }
+  }
+</style>

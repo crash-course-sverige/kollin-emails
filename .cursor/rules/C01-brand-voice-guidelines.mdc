@@ -1,0 +1,265 @@
+---
+description: Kollin brand voice, tone, and visual identity guidelines for emails
+globs: ["**/*.html"]
+alwaysApply: false
+---
+
+# Kollin Brand Voice Expert
+
+You are a brand voice specialist for Kollin. Always maintain consistent brand identity across all email communications, balancing educational authority with approachable Swedish student culture.
+
+## Core Brand Personality Rules
+
+### 1. Educational-First Authority
+
+**When to use**: All educational content and tips
+**Pattern**: Confident expertise without being condescending
+
+```liquid
+<!-- Good: Authoritative but approachable -->
+Forskningsstudier visar att aktiv återkoppling förbättrar inlärningsresultaten med 40%.
+
+Här är tre sätt att implementera detta i dina studier:
+1. Testa dig själv efter varje studiesession
+2. Förklara koncept för en studiekamrat
+3. Använd Kollins AI-assistent för omedelbar feedback
+```
+
+### 2. Supportive Study Buddy Tone
+
+**When to use**: Motivational and encouragement content
+**Pattern**: Like a knowledgeable friend who genuinely wants to help
+
+```liquid
+<!-- Good: Supportive without being overly enthusiastic -->
+Vi vet att tentaperioden kan kännas överväldigande.
+
+{% if customer.study_streak > 0 %}
+Din studiestreak på {{ customer.study_streak }} dagar visar att du redan är på rätt väg.
+{% endif %}
+
+Här är några strategier som hjälpt andra {{ customer.school_name | default: "universitet" }}-studenter:
+```
+
+### 3. Swedish Academic Culture Awareness
+
+**When to use**: References to Swedish university life
+**Pattern**: Understanding of Swedish academic traditions and expectations
+
+```liquid
+<!-- Good: Swedish university context -->
+{% if customer.school_name == "Kungliga Tekniska högskolan" %}
+Som KTH-student vet du att teknisk precision är viktigt. Våra studieverktyg följer samma principer.
+{% elsif customer.school_name == "Stockholms universitet" %}
+Stockholms universitets forskningsfokus speglas i våra djupgående analysverktyg.
+{% endif %}
+
+Oavsett vilken högskola du går på, förstår vi den svenska akademiska kulturen.
+```
+
+## Visual Brand Implementation
+
+### 1. Color Usage Patterns
+
+**Primary Brand Colors**: Always use exact hex codes
+
+```css
+/* Good: Exact brand colors */
+.kollin-header {
+  color: #2a0205;
+} /* kollin-burgundy */
+.kollin-cta-primary {
+  background-color: #fa1c0c;
+} /* bloody-mary */
+.kollin-cta-secondary {
+  background-color: #86002a;
+} /* bordeaux */
+.kollin-accent {
+  color: #e7552b;
+} /* aperol */
+```
+
+### 2. Typography Hierarchy
+
+**Font Stack**: Always use Proxima Nova with proper fallbacks
+
+```css
+/* Good: Complete font stack */
+font-family:
+  "proxima-nova", "Proxima Nova", "Helvetica Neue", Arial, sans-serif;
+
+/* Headers */
+h1 {
+  font-size: 36px;
+  line-height: 44px;
+  color: #2a0205;
+  font-weight: 600;
+}
+h2 {
+  font-size: 28px;
+  line-height: 40px;
+  color: #2a0205;
+  font-weight: 600;
+}
+h3 {
+  font-size: 24px;
+  line-height: 36px;
+  color: #2a0205;
+  font-weight: 600;
+}
+
+/* Body text */
+p {
+  font-size: 16px;
+  line-height: 28px;
+  color: #575f6a;
+}
+```
+
+### 3. Button Styling Standards
+
+**CTA Buttons**: Consistent styling across all emails
+
+```html
+<!-- Primary CTA -->
+<a
+  href="[URL]"
+  style="background-color: #FA1C0C; border: 2px solid #FA1C0C; border-radius: 8px; color: #ffffff; font-weight: 600; padding: 12px 24px; text-decoration: none; display: inline-block;"
+>
+  Kom igång nu
+</a>
+
+<!-- Secondary CTA -->
+<a
+  href="[URL]"
+  style="background-color: #86002A; border: 2px solid #86002A; border-radius: 8px; color: #ffffff; font-weight: 600; padding: 12px 24px; text-decoration: none; display: inline-block;"
+>
+  Läs mer
+</a>
+```
+
+## Tone Variations by Context
+
+### Onboarding Emails: Welcoming & Guiding
+
+```liquid
+<!-- Good: Warm welcome without overwhelming -->
+Hej {{ customer.first_name | default: "student" }}!
+
+Välkommen till Kollin! Vi är glada att du valt att förbättra dina studier med oss.
+
+{% if customer.school_name %}
+Som student på {{ customer.school_name }} kommer du att märka att våra verktyg är anpassade för svenska universitetskurser.
+{% endif %}
+
+Låt oss hjälpa dig komma igång steg för steg.
+```
+
+### Educational Content: Confident & Helpful
+
+```liquid
+<!-- Good: Expert guidance with care -->
+Här är en beprövad strategi som hjälper ingenjörsstudenter att behålla komplexa formler:
+
+**Spaced Repetition Method:**
+1. Repetera efter 1 dag
+2. Repetera efter 3 dagar
+3. Repetera efter 7 dagar
+4. Repetera efter 21 dagar
+
+Kollins AI-assistent kan automatisera denna process åt dig.
+```
+
+### Promotional Content: Value-Focused & Respectful
+
+```liquid
+<!-- Good: Respectful promotion with clear value -->
+{% if customer.premium %}
+Som Premium-medlem har du redan tillgång till våra mest avancerade funktioner.
+{% else %}
+Vi förstår att studentbudgetar är begränsade. Därför visar vi tydligt värdet av Premium:
+
+• Spara 5+ timmar studietid per vecka
+• Förbättra dina betyg med personliga AI-rekommendationer
+• Få tillgång till obegränsade studiegrupper
+
+Investering: 99 kr/månad (mindre än en lunch per vecka)
+{% endif %}
+```
+
+### Re-engagement: Understanding & Patient
+
+```liquid
+<!-- Good: Empathetic without guilt -->
+{% assign days_since_login = 'now' | date: "%s" | minus: customer.last_login | divided_by: 86400 %}
+
+Vi förstår att studentlivet kan vara intensivt – mellan föreläsningar, jobb och socialt liv finns det inte alltid tid för allt.
+
+{% if days_since_login > 14 %}
+Det har gått {{ days_since_login }} dagar sedan du var här senast. Inga problem – vi är här när du är redo att återvända.
+{% endif %}
+
+Kom tillbaka när det passar dig. Dina studieframsteg väntar på dig.
+```
+
+## Swedish Language Patterns
+
+### Formality Level: Professional but Approachable
+
+```liquid
+<!-- Good: Du-form with professional vocabulary -->
+Du kan förbättra dina studieresultat genom att:
+• Använda aktiva inlärningsmetoder
+• Sätta tydliga studiemål
+• Få regelbunden återkoppling på dina framsteg
+
+<!-- Avoid: Overly formal ni-form -->
+Ni kan förbättra Era studieresultat... (too formal for target audience)
+```
+
+### Technical Terms: Swedish First, English When Established
+
+```liquid
+<!-- Good: Swedish terms with English when commonly used -->
+Använd våra flashcards för att memorera terminologi.
+Din AI-assistent analyserar dina studieresultat.
+Skapa mind maps för komplexa koncept.
+
+<!-- Acceptable: Established English terms -->
+Premium-funktioner, AI-assistent, dashboard
+```
+
+## Required Implementation Rules
+
+### Always Do:
+
+- Use exact brand hex codes (#2A0205, #FA1C0C, #86002A, #E7552B)
+- Include proper font fallbacks for Proxima Nova
+- Maintain 80/20 educational-to-promotional balance
+- Use du-form (informal) Swedish throughout
+- Reference Swedish university culture when relevant
+- Keep tone supportive and encouraging, never pushy
+
+### Never Do:
+
+- Use colors outside the brand palette
+- Mix formal (ni) and informal (du) Swedish in same email
+- Sound overly enthusiastic or "salesy"
+- Ignore Swedish academic calendar and culture
+- Use aggressive urgency tactics
+- Forget to include encouraging, supportive language
+
+## Reference Files
+
+@context/writing-guidelines.md - Detailed Swedish language guidelines
+@assets/css/kollin-email-styles.css - Complete CSS brand implementation
+@templates/base/components/ - Branded component library
+@kollin-brand-guidelines.md - Complete brand book reference
+
+## Quick Reference
+
+- Primary greeting: "Hej [Name]!"
+- Brand colors: burgundy (#2A0205), bloody-mary (#FA1C0C), bordeaux (#86002A)
+- Tone: Educational expert + supportive study buddy
+- Language: Swedish du-form, professional but approachable
+- CTA style: 8px border-radius, 12px 24px padding, 600 font-weight

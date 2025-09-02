@@ -1,0 +1,176 @@
+<!-- 
+KOLLIN WELCOME EMAIL - Customer.io Optimized Template
+Subject Line: Välkommen till Kollin, {{ customer.first_name | default: "student" }}! 🎓
+Preheader: Din AI-studieassistent väntar på dig
+-->
+
+<!-- Email Container -->
+<table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color: #F9FAFB;">
+  <tr>
+    <td align="center" style="padding: 20px 0;">
+      
+      <!-- Main Email Table -->
+      <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="640" style="max-width: 640px; background-color: #ffffff; border-radius: 12px; overflow: hidden;">
+        
+        <!-- Header Section -->
+        <tr>
+          <td style="background: linear-gradient(135deg, #2A0205 0%, #110102 100%); padding: 60px 40px; text-align: center; position: relative;">
+            
+            <!-- Logo -->
+            <img src="https://kollin.se/assets/logo-white.svg" alt="Kollin" width="120" height="40" style="display: block; margin: 0 auto 20px auto;">
+            
+            <!-- Header Text with Customer.io Components -->
+            <x-base tag="h1" font-weight="600" :font-family="globalStyles.fonts.proximanovawide_ssdnjvmry3e7" style="color: #ffffff; font-size: 36px; margin: 0;">
+              Välkommen till Kollin!
+            </x-base>
+            
+            <x-base font-weight="400" :font-family="globalStyles.fonts.proximanova_ssdnjvmry3e7" style="color: rgba(255, 255, 255, 0.9); font-size: 18px; margin: 10px 0 0 0;">
+              Sveriges smartaste studieplattform
+            </x-base>
+            
+          </td>
+        </tr>
+        
+        <!-- Main Content -->
+        <tr>
+          <td style="padding: 40px;">
+            
+            <!-- Personalized Greeting -->
+            <x-base font-weight="600" :font-family="globalStyles.fonts.proximanova_ssdnjvmry3e7" style="font-size: 18px; color: #2A0205; margin: 0 0 20px 0;">
+              Hej {% if customer.first_name %}{{ customer.first_name }}{% else %}student{% endif %}!
+            </x-base>
+            
+            <!-- Introduction with Personalization -->
+            <x-base font-weight="400" :font-family="globalStyles.fonts.proximanova_ssdnjvmry3e7" style="font-size: 16px; line-height: 28px; color: #575f6a; margin: 0 0 30px 0;">
+              Välkommen till Kollin! Vi är glada att du valt att förbättra dina studier med oss.
+              <br><br>
+              {% if customer.school_name and customer.program_name %}
+              Som {{ customer.program_name }}-student på {{ customer.school_name }} kommer du att märka att våra verktyg är specialanpassade för svenska universitetskurser.
+              {% elsif customer.school_name %}
+              Som student på {{ customer.school_name }} kommer du att uppskatta våra verktyg som är anpassade för svenska universitet.
+              {% else %}
+              Som universitetsstudent i Sverige har vi skapat verktyg som passar just dina behov.
+              {% endif %}
+            </x-base>
+            
+            <!-- Value Proposition Box -->
+            <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="background-color: #FCFCFD; border-radius: 12px; border-left: 4px solid #FA1C0C;">
+              <tr>
+                <td style="padding: 30px;">
+                  <x-base tag="h3" font-weight="600" :font-family="globalStyles.fonts.proximanovawide_ssdnjvmry3e7" style="color: #2A0205; font-size: 20px; margin: 0 0 20px 0;">
+                    Vad gör Kollin unikt?
+                  </x-base>
+                  
+                  <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                    <tr>
+                      <td style="padding: 8px 0;">
+                        <x-base font-weight="400" :font-family="globalStyles.fonts.proximanova_ssdnjvmry3e7" style="font-size: 16px; line-height: 24px; color: #575f6a;">
+                          ✨ <strong>AI-studieassistent</strong> som förstår svenska universitetskurser
+                        </x-base>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style="padding: 8px 0;">
+                        <x-base font-weight="400" :font-family="globalStyles.fonts.proximanova_ssdnjvmry3e7" style="font-size: 16px; line-height: 24px; color: #575f6a;">
+                          ✨ <strong>Personliga studiestrategier</strong> baserade på din studietakt
+                        </x-base>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style="padding: 8px 0;">
+                        <x-base font-weight="400" :font-family="globalStyles.fonts.proximanova_ssdnjvmry3e7" style="font-size: 16px; line-height: 24px; color: #575f6a;">
+                          ✨ <strong>Studiegrupper</strong> med studenter från ditt program
+                        </x-base>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style="padding: 8px 0;">
+                        <x-base font-weight="400" :font-family="globalStyles.fonts.proximanova_ssdnjvmry3e7" style="font-size: 16px; line-height: 24px; color: #575f6a;">
+                          ✨ <strong>Framstegsanalys</strong> som hjälper dig nå dina mål
+                        </x-base>
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style="padding: 8px 0;">
+                        <x-base font-weight="400" :font-family="globalStyles.fonts.proximanova_ssdnjvmry3e7" style="font-size: 16px; line-height: 24px; color: #575f6a;">
+                          ✨ <strong>24/7 tillgänglighet</strong> när du behöver hjälp som mest
+                        </x-base>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+            
+            <!-- CTA Section -->
+            <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="margin: 40px 0;">
+              <tr>
+                <td style="background: linear-gradient(135deg, #FA1C0C 0%, #E21001 100%); border-radius: 12px; padding: 30px; text-align: center;">
+                  
+                  <x-base font-weight="600" :font-family="globalStyles.fonts.proximanovawide_ssdnjvmry3e7" style="color: #ffffff; font-size: 18px; margin: 0 0 20px 0;">
+                    Redo att förbättra dina studieresultat?
+                  </x-base>
+                  
+                  <a href="https://kollin.se/onboarding/start?utm_source=email&utm_campaign=welcome&utm_medium=cta"
+                     style="display: inline-block; background-color: #ffffff; color: #FA1C0C; font-weight: 600; font-size: 16px; padding: 14px 28px; border-radius: 8px; text-decoration: none; border: 2px solid #ffffff; font-family: 'Proxima Nova Wide', 'proxima-nova', Arial, sans-serif;">
+                    Kom igång nu (2 minuter)
+                  </a>
+                </td>
+              </tr>
+            </table>
+            
+            <!-- Closing Message -->
+            <x-base font-weight="400" :font-family="globalStyles.fonts.proximanova_ssdnjvmry3e7" style="font-size: 16px; line-height: 28px; color: #575f6a; margin: 30px 0 0 0;">
+              Vi är här för att stötta dig genom hela din studieresa. Om du har några frågor, tveka inte att höra av dig!
+              <br><br>
+              Lycka till med dina studier!<br>
+              <strong style="color: #2A0205;">Kollin-teamet</strong>
+            </x-base>
+            
+          </td>
+        </tr>
+        
+        <!-- Footer -->
+        <tr>
+          <td style="background-color: #F9FAFB; border-radius: 34px; padding: 40px; text-align: center;">
+            
+            <!-- Social Links -->
+            <x-base font-weight="400" :font-family="globalStyles.fonts.proximanova_ssdnjvmry3e7" style="margin: 0 0 24px 0; font-size: 12px; color: #575f6a;">
+              <a href="https://twitter.com/kollinse" style="text-decoration: none; margin: 0 10px; color: #86002A;">Twitter</a>
+              <a href="https://linkedin.com/company/kollinse" style="text-decoration: none; margin: 0 10px; color: #86002A;">LinkedIn</a>
+              <a href="https://instagram.com/kollinse" style="text-decoration: none; margin: 0 10px; color: #86002A;">Instagram</a>
+            </x-base>
+
+            <!-- Links -->
+            <x-base font-weight="400" :font-family="globalStyles.fonts.proximanova_ssdnjvmry3e7" style="margin: 0 0 6px 0; font-size: 12px; color: #575f6a;">
+              <a href="https://kollin.se/login" style="color: #86002A; text-decoration: none;">Logga in på Kollin</a>
+              <span>&nbsp;•&nbsp;</span>
+              <a href="https://kollin.se/unsubscribe" style="color: #86002A; text-decoration: none;">Avsluta prenumeration</a>
+            </x-base>
+
+            <x-base font-weight="400" :font-family="globalStyles.fonts.proximanova_ssdnjvmry3e7" style="margin: 0 0 6px 0; font-size: 12px; color: #575f6a;">
+              <a href="https://kollin.se/privacy" style="color: #86002A; text-decoration: none;">Integritetspolicy</a>
+              <span>&nbsp;•&nbsp;</span>
+              <a href="https://kollin.se/terms" style="color: #86002A; text-decoration: none;">Användarvillkor</a>
+              <span>&nbsp;•&nbsp;</span>
+              <a href="mailto:contact@kollin.io" style="color: #86002A; text-decoration: none;">Kontakta oss</a>
+            </x-base>
+
+            <!-- Company Information -->
+            <x-base font-weight="400" :font-family="globalStyles.fonts.proximanova_ssdnjvmry3e7" style="margin: 0 0 6px 0; font-size: 12px; color: #575f6a;">
+              Crash Course Sverige AB • Org.nr: 559039-3483<br>
+              St Göransgatan 63, 112 38 Stockholm
+            </x-base>
+
+            <x-base font-weight="400" :font-family="globalStyles.fonts.proximanova_ssdnjvmry3e7" style="margin: 0; font-size: 12px; color: #575f6a;">
+              Du får detta meddelande eftersom du registrerade dig på Kollin.
+            </x-base>
+            
+          </td>
+        </tr>
+        
+      </table>
+      
+    </td>
+  </tr>
+</table>

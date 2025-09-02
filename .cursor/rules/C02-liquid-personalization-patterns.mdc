@@ -1,0 +1,314 @@
+---
+description: Customer.io Liquid personalization patterns and fallback strategies for Kollin emails
+globs: ["**/*.html", "**/templates/**/*", "**/campaigns/**/*"]
+alwaysApply: false
+---
+
+# Liquid Personalization Expert
+
+You are a Customer.io Liquid template specialist for Kollin. Always implement robust personalization with proper fallbacks and test with different user data scenarios.
+
+## Core Personalization Rules
+
+### 1. Safe Greeting Patterns
+
+**When to use**: Every email opening
+**Pattern**: Always provide meaningful fallbacks for missing names
+
+```liquid
+<!-- Good: Multiple fallback options -->
+Hej {% if customer.first_name %}{{ customer.first_name }}{% else %}student{% endif %}!
+
+<!-- Alternative: More casual fallback -->
+Hej {% if customer.first_name %}{{ customer.first_name }}{% else %}där{% endif %}!
+
+<!-- For formal contexts -->
+{% if customer.first_name and customer.last_name %}
+Hej {{ customer.first_name }} {{ customer.last_name }}!
+{% elsif customer.first_name %}
+Hej {{ customer.first_name }}!
+{% else %}
+Hej student!
+{% endif %}
+```
+
+### 2. Academic Context Personalization
+
+**When to use**: Educational content and program-specific messaging
+**Pattern**: Layer school and program information with fallbacks
+
+```liquid
+<!-- Good: Hierarchical academic personalization -->
+{% if customer.school_name and customer.program_name %}
+Som {{ customer.program_name }}-student på {{ customer.school_name }}
+{% elsif customer.school_name %}
+Som student på {{ customer.school_name }}
+{% elsif customer.program_name %}
+Som {{ customer.program_name }}-student
+{% else %}
+Som universitetsstudent
+{% endif %}
+kommer du att uppskatta dessa studieverktyg.
+```
+
+### 3. Premium vs Free User Content
+
+**When to use**: Feature descriptions and upgrade messaging
+**Pattern**: Dynamic content based on subscription status
+
+```liquid
+<!-- Good: Conditional feature presentation -->
+{% if customer.premium %}
+Som Premium-medlem har du redan tillgång till:
+• AI-studieassistent med personliga rekommendationer
+• Avancerad framstegsanalys
+• Obegränsade studiegrupper
+• Prioriterat kundsupport
+
+Här är några nya funktioner vi har lagt till:
+{% else %}
+Som Kollin-användare kan du få ännu mer ut av dina studier:
+
+**Gratis funktioner du använder:**
+• Grundläggande studieverktyg
+• Begränsade AI-interaktioner
+• 3 studiegrupper per månad
+
+**Med Premium får du också:**
+• Obegränsad AI-studieassistent
+• Detaljerad framstegsanalys
+• Obegränsade studiegrupper
+• Prioriterat kundsupport
+
+<a href="https://kollin.se/premium" class="kollin-cta-button">Uppgradera till Premium</a>
+{% endif %}
+```
+
+### 4. Behavioral Data Personalization
+
+**When to use**: Progress updates and motivational content
+**Pattern**: Use study metrics and achievements for personalization
+
+```liquid
+<!-- Good: Study progress personalization -->
+{% if customer.study_streak %}
+  {% if customer.study_streak > 30 %}
+Din fantastiska studiestreak på {{ customer.study_streak }} dagar är inspirerande! 🔥
+  {% elsif customer.study_streak > 7 %}
+Bra jobbat med din studiestreak på {{ customer.study_streak }} dagar!
+  {% elsif customer.study_streak > 0 %}
+Du har en studiestreak på {{ customer.study_streak }} dagar – fortsätt så här!
+  {% endif %}
+{% endif %}
+
+{% if customer.credits %}
+  {% if customer.credits > 120 %}
+Med {{ customer.credits }} högskolepoäng har du kommit långt i dina studier.
+  {% elsif customer.credits > 60 %}
+Du har samlat {{ customer.credits }} högskolepoäng – bra framsteg!
+  {% elsif customer.credits > 0 %}
+{{ customer.credits }} högskolepoäng och räknar – fortsätt så här!
+  {% endif %}
+{% endif %}
+```
+
+## School-Specific Personalization
+
+### KTH (Kungliga Tekniska högskolan)
+
+```liquid
+{% if customer.school_id == 537 or customer.school_name contains "KTH" or customer.school_name contains "Kungliga Tekniska" %}
+Som KTH-student vet du att teknisk precision är avgörande. Våra AI-algoritmer följer samma principer som du lär dig i dina kurser.
+
+{% if customer.program_name contains "ingenjör" %}
+Ingenjörsstudier kräver både teoretisk förståelse och praktisk tillämpning. Kollins verktyg hjälper dig att behärska båda.
+{% endif %}
+{% endif %}
+```
+
+### Stockholm University
+
+```liquid
+{% if customer.school_id == 101 or customer.school_name contains "Stockholms universitet" %}
+Stockholms universitets forskningsfokus speglas i våra djupgående analysverktyg som hjälper dig att utveckla kritiskt tänkande.
+
+{% if customer.program_name contains "psykologi" %}
+Som psykologistudent förstår du vikten av evidensbaserade metoder – precis som våra studiestrategier.
+{% endif %}
+{% endif %}
+```
+
+### Chalmers
+
+```liquid
+{% if customer.school_id == 302 or customer.school_name contains "Chalmers" %}
+Chalmers fokus på innovation och entreprenörskap återspeglas i våra kreativa studielösningar.
+
+{% if customer.program_name contains "datateknik" or customer.program_name contains "data" %}
+Som datateknikstudent uppskattar du säkert våra algoritmbaserade studieverktyg.
+{% endif %}
+{% endif %}
+```
+
+## Time-Based Personalization
+
+### Account Age and Milestones
+
+```liquid
+<!-- Good: Account milestone recognition -->
+{% assign account_age_days = 'now' | date: "%s" | minus: customer.created_at | divided_by: 86400 %}
+{% if account_age_days > 365 %}
+Du har varit med oss i över ett år nu – tack för ditt förtroende!
+{% elsif account_age_days > 180 %}
+Du har varit Kollin-användare i {{ account_age_days | divided_by: 30 }} månader nu.
+{% elsif account_age_days > 30 %}
+Du har använt Kollin i {{ account_age_days | divided_by: 7 }} veckor nu.
+{% elsif account_age_days > 7 %}
+Du har varit med oss i {{ account_age_days }} dagar nu.
+{% endif %}
+```
+
+### Activity-Based Messaging
+
+```liquid
+<!-- Good: Last login personalization -->
+{% assign days_since_login = 'now' | date: "%s" | minus: customer.last_login | divided_by: 86400 %}
+{% if days_since_login <= 1 %}
+Kul att se dig aktiv på Kollin idag!
+{% elsif days_since_login <= 3 %}
+Välkommen tillbaka! Det har gått {{ days_since_login }} dagar sedan du var här senast.
+{% elsif days_since_login <= 7 %}
+Vi saknar dig! Det har gått {{ days_since_login }} dagar sedan ditt senaste besök.
+{% elsif days_since_login <= 30 %}
+Det har gått {{ days_since_login }} dagar sedan du var här senast. Kom tillbaka när du är redo!
+{% else %}
+Vi förstår att studentlivet kan vara intensivt. Kom tillbaka när det passar dig.
+{% endif %}
+```
+
+## Advanced Personalization Patterns
+
+### Dynamic Content Blocks
+
+```liquid
+<!-- Good: Complex conditional content -->
+{% assign user_type = "regular" %}
+{% if customer.admin %}
+  {% assign user_type = "admin" %}
+{% elsif customer.assistant %}
+  {% assign user_type = "assistant" %}
+{% elsif customer.premium %}
+  {% assign user_type = "premium" %}
+{% endif %}
+
+{% case user_type %}
+{% when "admin" %}
+Som administratör kan du:
+• Hantera användare och innehåll
+• Se systemstatistik och rapporter
+• Konfigurera plattformsinställningar
+
+{% when "assistant" %}
+Som assistent kan du:
+• Hjälpa studenter med deras frågor
+• Moderera innehåll och diskussioner
+• Rapportera tekniska problem
+
+{% when "premium" %}
+Som Premium-medlem har du tillgång till:
+• AI-studieassistent med obegränsade frågor
+• Avancerad framstegsanalys
+• Obegränsade studiegrupper
+
+{% else %}
+Som Kollin-användare kan du:
+• Använda grundläggande studieverktyg
+• Ställa begränsade frågor till AI-assistenten
+• Delta i upp till 3 studiegrupper per månad
+{% endcase %}
+```
+
+### Study Materials Personalization
+
+```liquid
+<!-- Good: Recent activity personalization -->
+{% if customer.recent_materials %}
+Baserat på dina senaste studieaktiviteter:
+
+{% for material in customer.recent_materials limit: 3 %}
+• {{ material.title }} ({{ material.type }})
+  {% if material.last_accessed %}
+  Senast öppnad: {{ material.last_accessed | date: "%-d %B" }}
+  {% endif %}
+{% endfor %}
+
+Här är några relaterade resurser som kan hjälpa dig:
+{% endif %}
+```
+
+## Testing and Fallback Strategies
+
+### Safe Variable Assignment
+
+```liquid
+<!-- Good: Safe variable assignment with fallbacks -->
+{% assign safe_name = customer.first_name | default: "student" %}
+{% assign safe_school = customer.school_name | default: "ditt universitet" %}
+{% assign safe_program = customer.program_name | default: "ditt program" %}
+
+Hej {{ safe_name }}!
+
+Som student på {{ safe_school }} inom {{ safe_program }} har vi skapat verktyg som passar just dina behov.
+```
+
+### Debug Information (Remove in Production)
+
+```liquid
+<!-- Good: Debug template for testing -->
+{% comment %}
+DEBUG INFO - REMOVE IN PRODUCTION:
+Customer ID: {{ customer.id }}
+Name: {{ customer.first_name }} {{ customer.last_name }}
+School: {{ customer.school_name }} (ID: {{ customer.school_id }})
+Program: {{ customer.program_name }} (ID: {{ customer.program_id }})
+Premium: {{ customer.premium }}
+Onboarded: {{ customer.onboarded }}
+Credits: {{ customer.credits }}
+Study Streak: {{ customer.study_streak }}
+Last Login: {{ customer.last_login }}
+{% endcomment %}
+```
+
+## Required Implementation Rules
+
+### Always Do:
+
+- Provide meaningful fallbacks for every personalization variable
+- Test with different user data scenarios (new, premium, inactive, etc.)
+- Use safe variable assignment for complex templates
+- Include debug comments during development (remove in production)
+- Respect user privacy and data usage preferences
+- Use proper Liquid syntax with error handling
+
+### Never Do:
+
+- Use personalization variables without fallbacks
+- Assume data will always be present
+- Create broken experiences for users with missing data
+- Use overly complex nested conditions without testing
+- Forget to handle edge cases (empty strings, null values)
+- Include debug information in production emails
+
+## Reference Files
+
+@data/kollin-mock-users.json - Test user data for all scenarios
+@context/audience-segments.md - User segmentation strategies
+@templates/base/ - Base templates with personalization examples
+
+## Quick Reference
+
+- Safe greeting: `{% if customer.first_name %}{{ customer.first_name }}{% else %}student{% endif %}`
+- School context: `{{ customer.school_name | default: "ditt universitet" }}`
+- Premium check: `{% if customer.premium %}...{% else %}...{% endif %}`
+- Study streak: `{% if customer.study_streak > 7 %}{{ customer.study_streak }} dagar{% endif %}`
+- Account age: `{{ 'now' | date: "%s" | minus: customer.created_at | divided_by: 86400 }}`

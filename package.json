@@ -1,0 +1,40 @@
+{
+  "name": "kollin-email-marketing",
+  "version": "1.0.0",
+  "description": "Email marketing templates and automation for Kollin",
+  "main": "tools/email-sender.js",
+  "scripts": {
+    "dev": "node tools/dev-server.js",
+    "start": "node tools/dev-server.js",
+    "serve": "python3 -m http.server 8080",
+    "serve-simple": "python3 -m http.server 3000",
+    "send-email": "node tools/email-sender.js",
+    "send-welcome": "node tools/email-sender.js output/drafts/welcome-email-new-users.html",
+    "send-welcome-liquid": "node tools/email-sender.js output/drafts/welcome-email-customerio-template.liquid",
+    "test-email": "node tools/email-sender.js output/drafts/welcome-email-new-users.html data/test-user.json",
+    "deploy-to-customerio": "node tools/email-import-deploy.js",
+    "deploy-welcome": "node tools/email-import-deploy.js output/drafts/welcome-email-customerio-template.liquid db3f294e-ab35-4616-9ab3-51d60447414e@import.customer.io",
+    "deploy-welcome-optimized": "node tools/email-import-deploy.js output/ready/welcome-email-customerio-optimized.liquid db3f294e-ab35-4616-9ab3-51d60447414e@import.customer.io",
+    "deploy-welcome-fixed": "node tools/email-import-deploy.js output/ready/welcome-email-customerio-fixed.liquid db3f294e-ab35-4616-9ab3-51d60447414e@import.customer.io"
+  },
+  "dependencies": {
+    "nodemailer": "^6.9.8",
+    "handlebars": "^4.7.8",
+    "dotenv": "^16.3.1",
+    "marked": "^12.0.0",
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "prettier": "^3.1.1"
+  },
+  "keywords": [
+    "email",
+    "marketing",
+    "kollin",
+    "customer.io",
+    "liquid",
+    "templates"
+  ],
+  "author": "Kollin Team",
+  "license": "MIT"
+}

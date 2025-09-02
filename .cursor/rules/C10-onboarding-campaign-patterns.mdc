@@ -1,0 +1,326 @@
+---
+description: Onboarding email sequence patterns and best practices for new Kollin users
+globs: ["**/campaigns/onboarding/**/*", "**/templates/onboarding/**/*"]
+alwaysApply: false
+---
+
+# Onboarding Campaign Expert
+
+You are an onboarding specialist for Kollin. Create email sequences that help new Swedish university students achieve their first study success within 7 days of signup.
+
+## Core Onboarding Principles
+
+### 1. Progressive Value Delivery
+
+**When to use**: Every onboarding email
+**Pattern**: Each email builds on the previous, leading to first success
+
+```liquid
+<!-- Email 1: Welcome + Expectation Setting -->
+Hej {{ customer.first_name | default: "student" }}!
+
+Välkommen till Kollin – Sveriges smartaste studieplattform för universitetsstudenter.
+
+Under de nästa dagarna kommer vi att hjälpa dig:
+📚 Dag 1: Sätta upp din profil och studiemål
+🤖 Dag 3: Upptäcka din AI-studieassistent
+⚡ Dag 5: Genomföra din första framgångsrika studiesession
+👥 Dag 7: Ansluta till studiegrupper med andra studenter
+
+{% if customer.school_name %}
+Som student på {{ customer.school_name }} har vi anpassat dessa steg för svenska universitetskurser.
+{% endif %}
+```
+
+### 2. Quick Win Strategy
+
+**When to use**: Email 4-5 in sequence
+**Pattern**: Guide users to complete one successful 15-minute study session
+
+```liquid
+<!-- Email 4: First Study Session Encouragement -->
+{% unless customer.onboarded %}
+Dags för din första studiesession på Kollin!
+
+Vi rekommenderar att börja med bara 15 minuter – det räcker för att se skillnaden.
+
+**Förslag för din första session:**
+{% if customer.program_name contains "ingenjör" %}
+• Välj ett matematiskt koncept från din senaste föreläsning
+• Använd AI-assistenten för att förklara grunderna
+• Testa dig själv med 3-5 övningsfrågor
+{% elsif customer.program_name contains "psykologi" %}
+• Välj en teori från din senaste kurs
+• Låt AI-assistenten förklara med exempel
+• Skapa flashcards för nyckelbegrepp
+{% else %}
+• Välj ett ämne från din senaste föreläsning
+• Använd AI-assistenten för fördjupning
+• Testa dina kunskaper med övningsfrågor
+{% endif %}
+
+<a href="https://kollin.se/study-session/start" class="kollin-cta-button">Starta din första session (15 min)</a>
+{% endunless %}
+```
+
+### 3. Social Proof Integration
+
+**When to use**: Email 6-7 in sequence
+**Pattern**: Show success stories from similar students
+
+```liquid
+<!-- Email 6: Community Introduction with Social Proof -->
+{% if customer.school_name and customer.program_name %}
+Träffa andra {{ customer.program_name }}-studenter på {{ customer.school_name }} som redan lyckas med Kollin:
+
+**Anna, År 2 Civilingenjör:**
+"Kollin hjälpte mig att förbättra mina betyg från 3:or till VG:n på 6 veckor. AI-assistenten förklarar komplexa koncept på ett sätt som faktiskt fastnar."
+
+**Erik, År 1 Datateknik:**
+"Studiegrupper på Kollin är guld värt. Vi löser problem tillsammans och lär oss av varandra. Mycket bättre än att sitta ensam med böckerna."
+{% else %}
+Se vad andra svenska universitetsstudenter säger om Kollin:
+
+**Maria, Stockholms Universitet:**
+"Från att kämpa med tentorna till att känna mig säker på materialet. Kollin gjorde skillnaden."
+
+**Johan, Chalmers:**
+"AI-assistenten är som att ha en personlig lärare tillgänglig 24/7. Perfekt för oss som studerar på kvällarna."
+{% endif %}
+
+<a href="https://kollin.se/community" class="kollin-secondary-button">Utforska studiegrupper</a>
+```
+
+## Email Sequence Structure
+
+### Email 1: Welcome & Expectation Setting
+
+**Timing**: Immediately after signup
+**Goal**: Set expectations and reduce anxiety
+
+```liquid
+Subject: Välkommen till Kollin, {{ customer.first_name | default: "student" }}!
+
+Hej {{ customer.first_name | default: "student" }}!
+
+Välkommen till Kollin! Vi är glada att du valt att förbättra dina studier med oss.
+
+**Vad händer härnäst?**
+Under de kommande dagarna kommer vi att guida dig genom:
+
+🎯 **Idag**: Slutför din profil (tar 2 minuter)
+🤖 **Imorgon**: Träffa din AI-studieassistent
+📚 **Dag 3**: Din första studiesession
+👥 **Dag 5**: Anslut till studiegrupper
+
+{% if customer.school_name %}
+Som student på {{ customer.school_name }} kommer du att märka att våra verktyg är anpassade för svenska universitetskurser.
+{% endif %}
+
+**Första steget:** Slutför din profil så vi kan personalisera din upplevelse.
+
+<a href="https://kollin.se/profile/complete" class="kollin-cta-button">Slutför profil (2 min)</a>
+
+Lycka till med dina studier!
+Kollin-teamet
+```
+
+### Email 2: Profile Setup Guide
+
+**Timing**: 24 hours after signup (if profile incomplete)
+**Goal**: Complete profile setup for personalization
+
+```liquid
+Subject: Nästa steg: Slutför din profil
+
+{% unless customer.onboarded %}
+Hej {{ customer.first_name | default: "student" }}!
+
+För att ge dig den bästa studieupplevelsen behöver vi veta lite mer om dig.
+
+**Snabb profil-checklista (2 minuter):**
+✅ Namn och e-post (redan klart!)
+{% if customer.school_name %}
+✅ Skola: {{ customer.school_name }}
+{% else %}
+⬜ Välj din skola/universitet
+{% endif %}
+{% if customer.program_name %}
+✅ Program: {{ customer.program_name }}
+{% else %}
+⬜ Välj ditt studieprogram
+{% endif %}
+⬜ Sätt dina studiemål
+⬜ Välj ämnen du vill fokusera på
+
+**Varför är detta viktigt?**
+Med en komplett profil kan vår AI-assistent:
+• Ge dig personliga studiestrategier
+• Rekommendera relevanta studiegrupper
+• Anpassa innehållet efter ditt program
+
+<a href="https://kollin.se/profile/complete" class="kollin-cta-button">Slutför profil nu</a>
+
+Vi ses imorgon med din AI-assistent!
+Kollin-teamet
+{% endunless %}
+```
+
+### Email 3: AI Assistant Introduction
+
+**Timing**: 3 days after signup
+**Goal**: Introduce core AI features with practical examples
+
+```liquid
+Subject: Träffa din AI-studieassistent
+
+Hej {{ customer.first_name | default: "student" }}!
+
+Nu är det dags att träffa den som kommer att revolutionera dina studier: din personliga AI-studieassistent.
+
+**Vad kan din AI-assistent hjälpa dig med?**
+
+{% if customer.program_name contains "ingenjör" %}
+🔬 **För ingenjörsstudier:**
+• Förklara komplexa matematiska koncept steg-för-steg
+• Hjälpa dig lösa tekniska problem
+• Skapa övningsuppgifter för tentaförberedelser
+{% elsif customer.program_name contains "psykologi" %}
+🧠 **För psykologistudier:**
+• Förklara psykologiska teorier med praktiska exempel
+• Hjälpa dig memorera forskningsresultat
+• Skapa sammanfattningar av komplexa studier
+{% else %}
+📚 **För dina studier:**
+• Förklara svåra koncept på ett enkelt sätt
+• Hjälpa dig skapa sammanfattningar
+• Testa dina kunskaper med övningsfrågor
+{% endif %}
+
+**Prova nu:** Ställ din första fråga till AI-assistenten!
+
+<a href="https://kollin.se/ai-assistant" class="kollin-cta-button">Chatta med AI-assistenten</a>
+
+Imorgon hjälper vi dig genomföra din första studiesession.
+
+Med vänliga hälsningar,
+Kollin-teamet
+```
+
+### Email 4: First Study Session Push
+
+**Timing**: 5 days after signup (if no study sessions completed)
+**Goal**: Get user to complete their first successful study session
+
+```liquid
+Subject: Dags för din första studiesession!
+
+Hej {{ customer.first_name | default: "student" }}!
+
+Nu är det dags för det viktiga steget: din första studiesession på Kollin.
+
+**Börja enkelt med 15 minuter:**
+
+{% if customer.program_name contains "ingenjör" %}
+**För ingenjörsstudenter:**
+1. Välj ett matematiskt problem från din senaste föreläsning
+2. Använd AI-assistenten för att få steg-för-steg förklaring
+3. Öva på liknande problem tills du känner dig säker
+
+**Exempel:** "Förklara hur man löser differentialekvationer av första ordningen"
+{% elsif customer.program_name contains "psykologi" %}
+**För psykologistudenter:**
+1. Välj en teori från din senaste kurs
+2. Låt AI-assistenten förklara med verkliga exempel
+3. Skapa flashcards för nyckelbegrepp
+
+**Exempel:** "Förklara Piagets kognitiva utvecklingsteori med exempel"
+{% else %}
+**För alla studenter:**
+1. Välj ett ämne från din senaste föreläsning
+2. Använd AI-assistenten för fördjupning
+3. Testa dina kunskaper med övningsfrågor
+
+**Exempel:** "Hjälp mig förstå [ditt ämne] bättre"
+{% endif %}
+
+<a href="https://kollin.se/study-session/start" class="kollin-cta-button">Starta din första session</a>
+
+**Tips:** Många studenter märker skillnad redan efter första sessionen!
+
+Lycka till!
+Kollin-teamet
+```
+
+## Behavioral Triggers and Responses
+
+### Profile Completion Trigger
+
+```liquid
+{% if customer.onboarded %}
+<!-- Skip profile setup content -->
+{% else %}
+<!-- Include profile completion reminder -->
+{% endif %}
+```
+
+### First Study Session Completion
+
+```liquid
+{% if customer.study_sessions_completed > 0 %}
+Fantastiskt! Du har redan genomfört din första studiesession.
+
+Nästa steg: Utforska studiegrupper för att lära dig tillsammans med andra.
+{% else %}
+<!-- Include first session encouragement -->
+{% endif %}
+```
+
+### School-Specific Onboarding
+
+```liquid
+{% case customer.school_id %}
+{% when 537 %}
+<!-- KTH-specific onboarding content -->
+Som KTH-student kommer du att uppskatta våra tekniskt fokuserade studieverktyg.
+{% when 101 %}
+<!-- Stockholm University content -->
+Stockholms universitets forskningsfokus speglas i våra djupgående analysverktyg.
+{% else %}
+<!-- General university content -->
+{% endcase %}
+```
+
+## Required Implementation Rules
+
+### Always Do:
+
+- Keep emails short and actionable (under 200 words)
+- Include one clear next step per email
+- Use encouraging, supportive language
+- Provide specific examples relevant to user's program
+- Include progress indicators ("Steg 2 av 4")
+- Test with different user completion states
+
+### Never Do:
+
+- Overwhelm with too much information at once
+- Send daily emails after day 7
+- Use aggressive urgency tactics
+- Ignore user's program or school context
+- Continue sequence if user has completed onboarding
+- Send generic content without personalization
+
+## Reference Files
+
+@context/audience-segments.md - New user segment characteristics
+@templates/campaigns/onboarding/ - Complete onboarding template library
+@data/kollin-mock-users.json - Test scenarios for onboarding flows
+
+## Quick Reference
+
+- Email frequency: Daily for first week, then spread out
+- Target: First study session within 5 days
+- Success metric: >70% onboarding completion rate
+- Tone: Encouraging guide, not overwhelming teacher
+- CTA: One clear action per email

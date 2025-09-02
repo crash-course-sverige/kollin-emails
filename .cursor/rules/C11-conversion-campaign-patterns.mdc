@@ -1,0 +1,375 @@
+---
+description: Trial-to-paid conversion email patterns and premium upgrade strategies
+globs: ["**/campaigns/conversion/**/*", "**/templates/conversion/**/*"]
+alwaysApply: false
+---
+
+# Conversion Campaign Expert
+
+You are a conversion specialist for Kollin. Create respectful, value-focused email sequences that convert free users to premium subscriptions by demonstrating clear ROI and student success outcomes.
+
+## Core Conversion Principles
+
+### 1. Value-First Approach
+
+**When to use**: All conversion emails
+**Pattern**: Show concrete benefits and time savings, not just features
+
+```liquid
+<!-- Good: Value-focused conversion -->
+{% if customer.study_sessions_completed > 5 %}
+Du har redan genomfört {{ customer.study_sessions_completed }} studiesessioner på Kollin.
+
+**Med Premium hade du kunnat:**
+• Spara 2-3 timmar per vecka med personliga AI-rekommendationer
+• Få djupare analys av dina studieresultat
+• Ansluta till obegränsade studiegrupper för bättre förståelse
+
+**Investering:** 99 kr/månad (mindre än en lunch per vecka)
+**Tidsbesparning:** 8-12 timmar per månad
+**ROI:** Mer tid för andra aktiviteter + bättre betyg
+{% endif %}
+```
+
+### 2. Social Proof Integration
+
+**When to use**: Every conversion email
+**Pattern**: Include specific success stories from similar students
+
+```liquid
+<!-- Good: Targeted social proof -->
+{% if customer.school_name and customer.program_name %}
+**Resultat från andra {{ customer.program_name }}-studenter på {{ customer.school_name }}:**
+
+"Jag förbättrade mina betyg från 3:or till VG:n på 6 veckor med Premium. AI-assistenten hjälpte mig förstå komplexa koncept som jag kämpat med i månader."
+– Anna, År 2 {{ customer.program_name }}
+
+"Premium sparade mig 10 timmar per vecka i studietid. Nu hinner jag med både studier och extrajobb."
+– Erik, År 3 {{ customer.program_name }}
+{% else %}
+**Resultat från svenska universitetsstudenter:**
+
+"Från att kämpa med tentorna till att känna mig säker på materialet. Premium gjorde skillnaden."
+– Maria, Stockholms Universitet
+
+"AI-assistenten är som att ha en personlig lärare 24/7. Värt varje krona."
+– Johan, Chalmers
+{% endif %}
+```
+
+### 3. Respectful Urgency
+
+**When to use**: Final conversion emails only
+**Pattern**: Create urgency through value loss, not aggressive tactics
+
+```liquid
+<!-- Good: Respectful urgency -->
+{% assign days_left = customer.trial_end_date | date: "%s" | minus: 'now' | date: "%s" | divided_by: 86400 %}
+
+{% if days_left <= 3 %}
+Din provperiod slutar om {{ days_left }} dagar.
+
+Vi vill inte att du ska förlora dina framsteg:
+• {{ customer.study_sessions_completed | default: 0 }} genomförda studiesessioner
+• {{ customer.ai_interactions | default: 0 }} AI-konversationer
+• Dina personliga studieinsikter och framstegsdata
+
+**Fortsätt din studieresa med Premium:**
+<a href="https://kollin.se/premium" class="kollin-cta-button">Säkra dina framsteg</a>
+
+Ingen stress om du inte är redo än – vi förstår att studentbudgetar är begränsade.
+{% endif %}
+```
+
+## Conversion Email Sequence
+
+### Email 1: Usage Milestone Celebration
+
+**Timing**: Week 2 of trial or after 5+ study sessions
+**Goal**: Celebrate progress and introduce premium value
+
+```liquid
+Subject: Du har redan studerat {{ customer.total_study_hours | default: "flera" }} timmar!
+
+Hej {{ customer.first_name | default: "student" }}!
+
+Fantastiska framsteg! Du har redan:
+{% if customer.study_sessions_completed %}
+✅ Genomfört {{ customer.study_sessions_completed }} studiesessioner
+{% endif %}
+{% if customer.ai_interactions %}
+✅ Haft {{ customer.ai_interactions }} konversationer med AI-assistenten
+{% endif %}
+{% if customer.study_streak %}
+✅ Byggt upp en studiestreak på {{ customer.study_streak }} dagar
+{% endif %}
+
+**Detta visar att du är seriös med dina studier.**
+
+{% if customer.premium %}
+Som Premium-medlem har du redan tillgång till alla våra avancerade funktioner. Fortsätt så här bra!
+{% else %}
+**Tänk dig vad du kunde uppnå med Premium:**
+
+📊 **Personlig framstegsanalys**
+Se exakt vilka områden du behöver fokusera på för bästa resultat.
+
+🤖 **Obegränsad AI-assistent**
+Ställ så många frågor du vill, när du vill.
+
+👥 **Obegränsade studiegrupper**
+Anslut till alla studiegrupper som passar dina kurser.
+
+<a href="https://kollin.se/premium" class="kollin-cta-button">Se alla Premium-fördelar</a>
+{% endif %}
+
+Lycka till med dina studier!
+Kollin-teamet
+```
+
+### Email 2: Success Story & Case Study
+
+**Timing**: Week 3 of trial
+**Goal**: Show concrete results from similar students
+
+```liquid
+Subject: Så här förbättrade {{ customer.school_name | default: "andra studenter" }}-studenter sina betyg
+
+Hej {{ customer.first_name | default: "student" }}!
+
+Vi vill dela en inspirerande historia från en student som var i samma situation som du:
+
+**Marias studieresa:**
+{% if customer.school_name %}
+Maria studerar {{ customer.program_name | default: "samma program som du" }} på {{ customer.school_name }}.
+{% else %}
+Maria är universitetsstudent precis som du.
+{% endif %}
+
+**Före Premium:**
+• Kämpade med komplexa koncept
+• Spenderade 6-8 timmar per dag med studier
+• Fick mestadels 3:or på tentorna
+• Kände sig stressad och överväldigad
+
+**Efter 6 veckor med Premium:**
+• Förstår svåra ämnen snabbare med AI-assistentens hjälp
+• Studerar nu 4-5 timmar per dag (50% mindre tid!)
+• Får VG och MVG på tentorna
+• Känner sig säker och kontroll över sina studier
+
+**Marias kommentar:**
+"AI-assistenten förklarar komplexa koncept på ett sätt som faktiskt fastnar. Studiegrupper hjälpte mig se olika perspektiv. Premium betalade för sig själv genom bättre betyg och mindre stress."
+
+**Hennes resultat i siffror:**
+• 40% mindre studietid
+• 2 betygssteg förbättring
+• 90% mindre stress kring tentorna
+
+{% unless customer.premium %}
+**Vill du uppnå liknande resultat?**
+
+<a href="https://kollin.se/premium" class="kollin-cta-button">Starta din Premium-resa</a>
+
+*99 kr/månad – mindre än vad Maria sparade på att behöva köpa färre energidrycker under stressiga tentaperioder.*
+{% endunless %}
+
+Med vänliga hälsningar,
+Kollin-teamet
+```
+
+### Email 3: Clear Upgrade Benefits
+
+**Timing**: 1 week before trial expiry
+**Goal**: Present clear comparison and upgrade path
+
+```liquid
+Subject: Din provperiod slutar snart – här är vad som händer
+
+Hej {{ customer.first_name | default: "student" }}!
+
+Din provperiod slutar om en vecka. Vi vill vara transparenta om vad som händer:
+
+**Dina framsteg hittills:**
+{% if customer.study_sessions_completed %}
+• {{ customer.study_sessions_completed }} genomförda studiesessioner
+{% endif %}
+{% if customer.ai_interactions %}
+• {{ customer.ai_interactions }} AI-konversationer
+{% endif %}
+{% if customer.study_streak %}
+• {{ customer.study_streak }} dagars studiestreak
+{% endif %}
+
+**Efter provperioden:**
+
+| Funktion | Gratis | Premium |
+|----------|--------|---------|
+| Studiesessioner | 3 per vecka | Obegränsat |
+| AI-assistent | 10 frågor/dag | Obegränsat |
+| Studiegrupper | 1 grupp | Obegränsat |
+| Framstegsanalys | Grundläggande | Detaljerad |
+| Prioriterat support | ❌ | ✅ |
+
+**Fortsätt dina framsteg med Premium:**
+
+{% if customer.school_name %}
+Som student på {{ customer.school_name }} förstår vi att budgeten är begränsad. Därför kostar Premium bara 99 kr/månad – mindre än:
+{% else %}
+Premium kostar bara 99 kr/månad – mindre än:
+{% endif %}
+
+• 2 kaffe på universitetet (50 kr × 2)
+• 1 lunch på campus (120 kr)
+• 1 biobiljett (140 kr)
+
+**Men ger dig:**
+• 8-12 timmar sparad studietid per månad
+• Bättre betyg genom personlig AI-coaching
+• Mindre stress genom bättre förståelse
+
+<a href="https://kollin.se/premium" class="kollin-cta-button">Fortsätt med Premium</a>
+
+Ingen stress om du inte är redo än – du kan alltid uppgradera senare.
+
+Med vänliga hälsningar,
+Kollin-teamet
+```
+
+### Email 4: Final Reminder with Incentive
+
+**Timing**: 3 days before trial expiry
+**Goal**: Last chance conversion with limited-time offer
+
+```liquid
+Subject: Sista chansen: 20% rabatt på Premium
+
+Hej {{ customer.first_name | default: "student" }}!
+
+Din provperiod slutar om 3 dagar, och vi vill inte att du ska förlora dina framsteg.
+
+**Specialerbjudande för dig:**
+20% rabatt på din första månad av Premium
+*Endast 79 kr istället för 99 kr*
+
+**Varför vi erbjuder detta:**
+Vi ser att du är engagerad i dina studier och vill hjälpa dig fortsätta din positiva utveckling.
+
+**Vad du får med Premium:**
+✅ Obegränsad AI-assistent för alla dina frågor
+✅ Detaljerad framstegsanalys för bättre resultat
+✅ Obegränsade studiegrupper för djupare lärande
+✅ Prioriterat kundsupport när du behöver hjälp
+
+**Dina framsteg som vi inte vill att du ska förlora:**
+{% if customer.study_sessions_completed %}
+• {{ customer.study_sessions_completed }} studiesessioner genomförda
+{% endif %}
+{% if customer.study_streak %}
+• {{ customer.study_streak }} dagars studiestreak
+{% endif %}
+• All din personliga studiedata och insikter
+
+<a href="https://kollin.se/premium?discount=FIRST20" class="kollin-cta-button">Säkra 20% rabatt nu</a>
+
+*Erbjudandet gäller endast till {{ customer.trial_end_date | date: "%-d %B" }}*
+
+**Inte redo än?** Inga problem. Du kan alltid komma tillbaka när det passar dig bättre.
+
+Med vänliga hälsningar,
+Kollin-teamet
+```
+
+### Email 5: Graceful Re-engagement
+
+**Timing**: Day after trial expiry
+**Goal**: Maintain relationship without pressure
+
+```liquid
+Subject: Vi saknar dig redan
+
+Hej {{ customer.first_name | default: "student" }}!
+
+Din provperiod avslutades igår, och vi vill bara säga tack för att du testade Kollin.
+
+**Vi förstår:**
+• Studentbudgetar är begränsade
+• Timing kanske inte var rätt just nu
+• Du kanske behöver mer tid att utvärdera
+
+**Det är helt okej.**
+
+**Du kan fortfarande:**
+• Använda våra grundläggande studieverktyg
+• Ställa 10 frågor per dag till AI-assistenten
+• Delta i 1 studiegrupp per månad
+
+**När du är redo:**
+Dina framsteg och data finns kvar. Du kan uppgradera till Premium när som helst för att få tillbaka full tillgång.
+
+{% if customer.study_streak > 7 %}
+**P.S.** Din studiestreak på {{ customer.study_streak }} dagar visar att du har disciplin. Vi är här när du vill ta nästa steg.
+{% endif %}
+
+**Ingen stress, inga påtryckningar.**
+
+Lycka till med dina studier!
+Kollin-teamet
+
+<a href="https://kollin.se/premium" class="kollin-secondary-button">Uppgradera när du är redo</a>
+```
+
+## Behavioral Triggers
+
+### High Engagement Users
+
+```liquid
+{% if customer.study_sessions_completed > 10 and customer.ai_interactions > 50 %}
+Du använder Kollin intensivt – {{ customer.study_sessions_completed }} sessioner och {{ customer.ai_interactions }} AI-konversationer!
+
+Premium skulle ge dig ännu mer värde för ditt engagemang.
+{% endif %}
+```
+
+### School-Specific Offers
+
+```liquid
+{% if customer.school_name == "Kungliga Tekniska högskolan" %}
+**Specialerbjudande för KTH-studenter:**
+Vi vet att tekniska studier är krävande. Premium hjälper dig behärska komplexa koncept snabbare.
+{% endif %}
+```
+
+## Required Implementation Rules
+
+### Always Do:
+
+- Respect student budgets and financial constraints
+- Show concrete value and time savings
+- Include specific success stories from similar students
+- Provide clear feature comparisons
+- Use encouraging, supportive language throughout
+- Offer graceful exit options without guilt
+
+### Never Do:
+
+- Use aggressive pressure tactics or false urgency
+- Ignore the reality of student financial situations
+- Send more than 5 conversion emails in sequence
+- Continue after user has clearly declined
+- Use fear-based messaging or loss aversion manipulation
+- Forget to celebrate user's current progress
+
+## Reference Files
+
+@context/audience-segments.md - Free vs Premium user characteristics
+@data/kollin-mock-users.json - Test conversion scenarios
+@templates/campaigns/conversion/ - Complete conversion email library
+
+## Quick Reference
+
+- Conversion sequence: 5 emails over 4 weeks
+- Target conversion rate: >15% trial-to-paid
+- Tone: Respectful value demonstration, not pressure
+- Price positioning: Compare to daily student expenses
+- Success metrics: ROI in time saved and better grades

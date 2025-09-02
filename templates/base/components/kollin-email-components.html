@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kollin Email Components Library</title>
+    <link rel="stylesheet" href="https://use.typekit.net/vai5tab.css" />
+    <style>
+        :root {
+            --kollin-burgundy: #2A0205;
+            --kollin-burgundy-dark: #110102;
+            --bloody-mary: #FA1C0C;
+            --bloody-mary-dark: #E21001;
+            --bordeaux: #86002A;
+            --aperol: #E7552B;
+            --gray-25: #FCFCFD;
+            --gray-50: #F9FAFB;
+            --success-500: #12B76A;
+            --border-color: #EBEBED;
+            --text-primary: #2A0205;
+            --text-secondary: #575f6a;
+        }
+
+        body {
+            font-family: 'proxima-nova', 'Proxima Nova', 'Helvetica Neue', Arial, sans-serif;
+            background: var(--gray-25);
+            color: var(--text-primary);
+            line-height: 1.6;
+            margin: 0;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(42, 2, 5, 0.1);
+        }
+
+        .header h1 {
+            color: var(--kollin-burgundy);
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .component-section {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 20px rgba(42, 2, 5, 0.1);
+            border: 1px solid var(--border-color);
+        }
+
+        .component-title {
+            color: var(--kollin-burgundy);
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .component-title::before {
+            content: '';
+            width: 4px;
+            height: 1.5rem;
+            background: var(--bloody-mary);
+            border-radius: 2px;
+        }
+
+        .preview {
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .code-block {
+            background: #f8f9fa;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+            overflow-x: auto;
+        }
+
+        .code-block pre {
+            margin: 0;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .copy-btn {
+            background: var(--bloody-mary);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            transition: background 0.2s ease;
+        }
+
+        .copy-btn:hover {
+            background: var(--bloody-mary-dark);
+        }
+
+        .usage-note {
+            background: var(--gray-50);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Email component styles for preview */
+        .email-preview {
+            font-family: 'proxima-nova', sans-serif;
+            max-width: 640px;
+            margin: 0 auto;
+            background: white;
+        }
+
+        .social-icon {
+            width: 32px;
+            height: 32px;
+            margin: 0 5px;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <svg width="120" height="22" viewBox="0 0 162 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M54.4052 18.0059V23H51.9233V7.80575H54.4052V15.191L62.9709 7.80575H66.3306L60.5495 12.8604L68.8428 23H65.7252L58.4611 14.5554L54.4052 18.0059ZM69.8733 15.4331C69.8733 10.9233 74.7161 7.23067 80.6788 7.23067C86.6414 7.23067 91.454 10.9233 91.454 15.4331C91.454 19.943 86.6414 23.6053 80.6788 23.6053C74.7161 23.6053 69.8733 19.943 69.8733 15.4331ZM72.5368 15.4331C72.5368 18.702 76.1689 21.3353 80.6788 21.3353C85.1583 21.3353 88.7904 18.702 88.7904 15.4331C88.7904 12.134 85.1583 9.50073 80.6788 9.50073C76.1689 9.50073 72.5368 12.134 72.5368 15.4331ZM98.3854 7.80575V20.7602H110.704V23H95.843V7.80575H98.3854ZM116.12 7.80575V20.7602H128.439V23H113.578V7.80575H116.12ZM134.249 23H131.767V7.80575H134.249V23ZM142.488 23H140.006V7.13987L155.291 18.6415V7.80575H157.773V23.6053L142.488 12.0432V23Z" fill="currentColor"/>
+                <path d="M36.7129 16.5143C36.3182 17.4893 35.6689 18.0083 34.9687 18.433C33.4282 19.3608 31.7732 19.2664 30.1562 19.0463C26.9734 18.6059 23.9434 17.3478 20.9261 16.074C18.5835 15.099 16.3173 13.8566 13.9493 12.9602C11.8232 12.1581 9.64611 11.7335 7.44359 12.6457C6.25957 13.1332 5.27926 13.9509 4.5663 15.2248C3.71331 16.7345 3.22952 16.703 2.44018 15.1304C1.53625 13.3533 0.874224 11.4818 0.810567 9.34312C0.721448 6.48089 1.63811 4.18484 4.05705 3.35134C5.11375 2.98964 6.22138 3.084 7.29081 3.28844C9.69702 3.76023 11.8613 5.01834 13.9238 6.52807C16.1391 8.14788 18.2525 9.97216 20.5186 11.4818C23.345 13.369 26.2605 15.036 29.3669 16.074C31.3148 16.7188 33.3009 17.0176 35.3124 16.8131C35.7708 16.766 36.2418 16.6086 36.7129 16.5143Z" fill="currentColor"/>
+            </svg>
+            <h1>Email Components Library</h1>
+            <p>Reusable email components for Kollin's Customer.io campaigns</p>
+        </div>
+
+        <!-- Header Component -->
+        <div class="component-section">
+            <h2 class="component-title">📧 Email Header Component</h2>
+            
+            <div class="preview">
+                <div class="email-preview">
+                    <!-- PREVIEW START -->
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="margin: auto;">
+                        <tr>
+                            <td style="padding: 32px 0; text-align: center; background-color: #ffffff;">
+                                <a href="https://kollin.io" style="text-decoration: none;">
+                                    <center>
+                                        <!-- Light Mode Logo -->
+                                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYyIiBoZWlnaHQ9IjMwIiB2aWV3Qm94PSIwIDAgMTYyIDMwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cGF0aCBkPSJNNTQuNDA1MiAxOC4wMDU5VjIzSDUxLjkyMzNWNy44MDU3NUg1NC40MDUyVjE1LjE5MUw2Mi45NzA5IDcuODA1NzVINjYuMzMwNkw2MC41NDk1IDEyLjg2MDRMOC44NDI4IDIzSDY1LjcyNTJMNTguNDYxMSAxNC41NTU0TDU0LjQwNTIgMTguMDA1OVpNNjkuODczMyAxNS40MzMxQzY5Ljg3MzMgMTAuOTIzMyA3NC43MTYxIDcuMjMwNjcgODAuNjc4OCA3LjIzMDY3Qzg2LjY0MTQgNy4yMzA2NyA5MS40NTQgMTAuOTIzMyA5MS40NTQgMTUuNDMzMUM5MS40NTQgMTkuOTQzIDg2LjY0MTQgMjMuNjA1MyA4MC42Nzg4IDIzLjYwNTNDNzQuNzE2MSAyMy42MDUzIDY5Ljg3MzMgMTkuOTQzIDY5Ljg3MzMgMTUuNDMzMVpNNzIuNTM2OCAxNS40MzMxQzcyLjUzNjggMTguNzAyIDc2LjE2ODkgMjEuMzM1MyA4MC42Nzg4IDIxLjMzNTNDODUuMTU4MyAyMS4zMzUzIDg4Ljc5MDQgMTguNzAyIDg4Ljc5MDQgMTUuNDMzMUM4OC43OTA0IDEyLjEzNCA4NS4xNTgzIDkuNTAwNzMgODAuNjc4OCA5LjUwMDczQzc2LjE2ODkgOS41MDA3MyA3Mi41MzY4IDEyLjEzNCA3Mi41MzY4IDE1LjQzMzFaTTk4LjM4NTQgNy44MDU3NVYyMC43NjAySDExMC43MDRWMjNIOTUuODQzVjcuODA1NzVIOTguMzg1NFpNMTE2LjEyIDcuODA1NzVWMjAuNzYwMkgxMjguNDM5VjIzSDExMy41NzhWNy44MDU3NUgxMTYuMTJaTTEzNC4yNDkgMjNIMTMxLjc2N1Y3LjgwNTc1SDEzNC4yNDlWMjNaTTE0Mi40ODggMjNIMTQwLjAwNlY3LjEzOTg3TDE1NS4yOTEgMTguNjQxNVY3LjgwNTc1SDE1Ny43NzNWMjMuNjA1M0wxNDIuNDg4IDEyLjA0MzJWMjNaIiBmaWxsPSJibGFjayIvPgo8cGF0aCBkPSJNMzYuNzEyOSAxNi41MTQzQzM2LjMxODIgMTcuNDg5MyAzNS42Njg5IDE4LjAwODMgMzQuOTY4NyAxOC40MzNDMzMuNDI4MiAxOS4zNjA4IDMxLjc3MzIgMTkuMjY2NCAzMC4xNTYyIDE5LjA0NjNDMjYuOTczNCAxOC42MDU5IDIzLjk0MzQgMTcuMzQ3OCAyMC45MjYxIDE2LjA3NEMxOC41ODM1IDE1LjA5OSAxNi4zMTczIDEzLjg1NjYgMTMuOTQ5MyAxMi45NjAyQzExLjgyMzIgMTIuMTU4MSA5LjY0NjExIDExLjczMzUgNy40NDM1OSAxMi42NDU3QzYuMjU5NTcgMTMuMTMzMiA1LjI3OTI2IDEzLjk1MDkgNC41NjYzIDE1LjIyNDhDMy43MTMzMSAxNi43MzQ1IDMuMjI5NTIgMTYuNzAzIDIuNDQwMTggMTUuMTMwNEMxLjUzNjI1IDEzLjM1MzMgMC44NzQyMjQgMTEuNDgxOCAwLjgxMDU2NyA5LjM0MzEyQzAuNzIxNDQ4IDYuNDgwODkgMS42MzgxMSA0LjE4NDg0IDQuMDU3MDUgMy4zNTEzNEM1LjExMzc1IDIuOTg5NjQgNi4yMjEzOCAzLjA4NCA3LjI5MDgxIDMuMjg4NDRDOS42OTcwMiAzLjc2MDIzIDExLjg2MTMgNS4wMTgzNCAxMy45MjM4IDYuNTI4MDdDMTYuMTM5MSA4LjE0Nzg4IDE4LjI1MjUgOS45NzIxNiAyMC41MTg2IDExLjQ4MThDMjMuMzQ1IDEzLjM2OSAyNi4yNjA1IDE1LjAzNiAyOS4zNjY5IDE2LjA3NEMzMS4zMTQ4IDE2LjcxODggMzMuMzAwOSAxNy4wMTc2IDM1LjMxMjQgMTYuODEzMUMzNS43NzA4IDE2Ljc2NiAzNi4yNDE4IDE2LjYwODYgMzYuNzEyOSAxNi41MTQzWiIgZmlsbD0iYmxhY2siLz4KPHA="
+                                             width="120" height="22" alt="Kollin" border="0" style="display: block;" class="kollin-logo-light">
+                                    </center>
+                                </a>
+                            </td>
+                        </tr>
+                    </table>
+                    <!-- PREVIEW END -->
+                </div>
+            </div>
+
+            <button class="copy-btn" onclick="copyToClipboard('header-code')">📋 Copy Header Code</button>
+            <div class="code-block" id="header-code">
+                <pre>&lt;!-- Kollin Email Header Component --&gt;
+&lt;table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="margin: auto;"&gt;
+    &lt;tr&gt;
+        &lt;td style="padding: 32px 0; text-align: center; background-color: #ffffff;" class="darkmode-bg"&gt;
+            &lt;a href="https://kollin.io" style="text-decoration: none;"&gt;
+                &lt;center&gt;
+                    &lt;!-- Light Mode Logo --&gt;
+                    &lt;img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYyIiBoZWlnaHQ9IjMwIiB2aWV3Qm94PSIwIDAgMTYyIDMwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cGF0aCBkPSJNNTQuNDA1MiAxOC4wMDU5VjIzSDUxLjkyMzNWNy44MDU3NUg1NC40MDUyVjE1LjE5MUw2Mi45NzA5IDcuODA1NzVINjYuMzMwNkw2MC41NDk1IDEyLjg2MDRMOC44NDI4IDIzSDY1LjcyNTJMNTguNDYxMSAxNC41NTU0TDU0LjQwNTIgMTguMDA1OVpNNjkuODczMyAxNS40MzMxQzY5Ljg3MzMgMTAuOTIzMyA3NC43MTYxIDcuMjMwNjcgODAuNjc4OCA3LjIzMDY3Qzg2LjY0MTQgNy4yMzA2NyA5MS40NTQgMTAuOTIzMyA5MS40NTQgMTUuNDMzMUM5MS40NTQgMTkuOTQzIDg2LjY0MTQgMjMuNjA1MyA4MC42Nzg4IDIzLjYwNTNDNzQuNzE2MSAyMy42MDUzIDY5Ljg3MzMgMTkuOTQzIDY5Ljg3MzMgMTUuNDMzMVpNNzIuNTM2OCAxNS40MzMxQzcyLjUzNjggMTguNzAyIDc2LjE2ODkgMjEuMzM1MyA4MC42Nzg4IDIxLjMzNTNDODUuMTU4MyAyMS4zMzUzIDg4Ljc5MDQgMTguNzAyIDg4Ljc5MDQgMTUuNDMzMUM4OC43OTA0IDEyLjEzNCA4NS4xNTgzIDkuNTAwNzMgODAuNjc4OCA5LjUwMDczQzc2LjE2ODkgOS41MDA3MyA3Mi41MzY4IDEyLjEzNCA3Mi41MzY4IDE1LjQzMzFaTTk4LjM4NTQgNy44MDU3NVYyMC43NjAySDExMC43MDRWMjNIOTUuODQzVjcuODA1NzVIOTguMzg1NFpNMTE2LjEyIDcuODA1NzVWMjAuNzYwMkgxMjguNDM5VjIzSDExMy41NzhWNy44MDU3NUgxMTYuMTJaTTEzNC4yNDkgMjNIMTMxLjc2N1Y3LjgwNTc1SDEzNC4yNDlWMjNaTTE0Mi40ODggMjNIMTQwLjAwNlY3LjEzOTg3TDE1NS4yOTEgMTguNjQxNVY3LjgwNTc1SDE1Ny43NzNWMjMuNjA1M0wxNDIuNDg4IDEyLjA0MzJWMjNaIiBmaWxsPSJibGFjayIvPgo8cGF0aCBkPSJNMzYuNzEyOSAxNi41MTQzQzM2LjMxODIgMTcuNDg5MyAzNS42Njg5IDE4LjAwODMgMzQuOTY4NyAxOC40MzNDMzMuNDI4MiAxOS4zNjA4IDMxLjc3MzIgMTkuMjY2NCAzMC4xNTYyIDE5LjA0NjNDMjYuOTczNCAxOC42MDU5IDIzLjk0MzQgMTcuMzQ3OCAyMC45MjYxIDE2LjA3NEMxOC41ODM1IDE1LjA5OSAxNi4zMTczIDEzLjg1NjYgMTMuOTQ5MyAxMi45NjAyQzExLjgyMzIgMTIuMTU4MSA5LjY0NjExIDExLjczMzUgNy40NDM1OSAxMi42NDU3QzYuMjU5NTcgMTMuMTMzMiA1LjI3OTI2IDEzLjk1MDkgNC41NjYzIDE1LjIyNDhDMy43MTMzMSAxNi43MzQ1IDMuMjI5NTIgMTYuNzAzIDIuNDQwMTggMTUuMTMwNEMxLjUzNjI1IDEzLjM1MzMgMC44NzQyMjQgMTEuNDgxOCAwLjgxMDU2NyA5LjM0MzEyQzAuNzIxNDQ4IDYuNDgwODkgMS42MzgxMSA0LjE4NDg0IDQuMDU3MDUgMy4zNTEzNEM1LjExMzc1IDIuOTg5NjQgNi4yMjEzOCAzLjA4NCA3LjI5MDgxIDMuMjg4NDRDOS42OTcwMiAzLjc2MDIzIDExLjg2MTMgNS4wMTgzNCAxMy45MjM4IDYuNTI4MDdDMTYuMTM5MSA4LjE0Nzg4IDE4LjI1MjUgOS45NzIxNiAyMC41MTg2IDExLjQ4MThDMjMuMzQ1IDEzLjM2OSAyNi4yNjA1IDE1LjAzNiAyOS4zNjY5IDE2LjA3NEMzMS4zMTQ4IDE2LjcxODggMzMuMzAwOSAxNy4wMTc2IDM1LjMxMjQgMTYuODEzMUMzNS43NzA4IDE2Ljc2NiAzNi4yNDE4IDE2LjYwODYgMzYuNzEyOSAxNi41MTQzWiIgZmlsbD0iYmxhY2siLz4KPHA="
+                         width="120" height="22" alt="Kollin" border="0" style="display: block;" class="kollin-logo-light"&gt;
+                &lt;/center&gt;
+            &lt;/a&gt;
+        &lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/table&gt;</pre>
+            </div>
+
+            <div class="usage-note">
+                <strong>💡 Usage:</strong> Place this at the top of every email template. The logo automatically links to kollin.io and includes dark mode support.
+            </div>
+        </div>
+
+        <!-- Footer Component -->
+        <div class="component-section">
+            <h2 class="component-title">🦶 Email Footer Component</h2>
+            
+            <div class="preview">
+                <div class="email-preview">
+                    <!-- FOOTER PREVIEW START -->
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                        <tr>
+                            <td style="background-color: #ffffff; padding: 0 20px 64px 20px;" class="darkmode-bg">
+                                <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                                    <tr>
+                                        <td style="background-color: #F9FAFB; border-radius: 34px; padding: 40px; font-family: 'proxima-nova', sans-serif; font-size: 12px; font-weight: 400; line-height: 20px; color: #575f6a; text-align: center;" class="content-container footer">
+                                            
+                                            <!-- Social Icons -->
+                                            <p style="margin: 0 0 24px 0;">
+                                                <a href="https://www.facebook.com/kollin.io" style="text-decoration: none; margin: 0 8px;">
+                                                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMTYiIGZpbGw9IiMxODc3RjIiLz4KPHA+PC9wPgo8L3N2Zz4K" alt="Facebook" width="32" height="32" style="border-radius: 50%;">
+                                                </a>
+                                                <a href="https://www.youtube.com/channel/UCwOemjj0Vvrm-Iju0anP6ww" style="text-decoration: none; margin: 0 8px;">
+                                                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMTYiIGZpbGw9IiNGRjAwMDAiLz4KPHA+PC9wPgo8L3N2Zz4K" alt="YouTube" width="32" height="32" style="border-radius: 50%;">
+                                                </a>
+                                                <a href="https://instagram.com/kollin.io" style="text-decoration: none; margin: 0 8px;">
+                                                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMTYiIGZpbGw9InVybCgjcGFpbnQwX2xpbmVhcl8xXzEpIi8+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9InBhaW50MF9saW5lYXJfMV8xIiB4MT0iMTYiIHkxPSIwIiB4Mj0iMTYiIHkyPSIzMiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiPgo8c3RvcCBzdG9wLWNvbG9yPSIjRkY1NzMzIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0ZGMzMwMCIvPgo8L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+Cjwvc3ZnPgo=" alt="Instagram" width="32" height="32" style="border-radius: 50%;">
+                                                </a>
+                                                <a href="https://www.tiktok.com/@kollin.io" style="text-decoration: none; margin: 0 8px;">
+                                                    <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMTYiIGN5PSIxNiIgcj0iMTYiIGZpbGw9IiMwMDAwMDAiLz4KPHA+PC9wPgo8L3N2Zz4K" alt="TikTok" width="32" height="32" style="border-radius: 50%;">
+                                                </a>
+                                            </p>
+                                            
+                                            <!-- Navigation Links -->
+                                            <p style="margin: 0 0 6px 0;">
+                                                <a href="https://kollin.io/login" style="color: #86002A; font-weight: 400; text-decoration: none;">Logga in på Kollin</a>
+                                                <span>&nbsp;&bull;&nbsp;</span>
+                                                <a href="https://kollin.io/unsubscribe" style="color: #86002A; font-weight: 400; text-decoration: none;">Avsluta prenumeration</a>
+                                            </p>
+                                            
+                                            <p style="margin: 0 0 6px 0;">
+                                                <a href="https://kollin.io/privacy" style="color: #86002A; font-weight: 400; text-decoration: none;">Integritetspolicy</a>
+                                                <span>&nbsp;&bull;&nbsp;</span>
+                                                <a href="https://kollin.io/terms" style="color: #86002A; font-weight: 400; text-decoration: none;">Användarvillkor</a>
+                                                <span>&nbsp;&bull;&nbsp;</span>
+                                                <a href="mailto:contact@kollin.io" style="color: #86002A; font-weight: 400; text-decoration: none;">Kontakta oss</a>
+                                            </p>
+                                            
+                                            <!-- Company Information -->
+                                            <p style="margin: 0 0 6px 0;">
+                                                Crash Course Sverige AB &nbsp;&bull;&nbsp; Org.nr: 559039-3483<br>
+                                                St Göransgatan 63, 112 38 Stockholm
+                                            </p>
+                                            
+                                            <p style="margin: 0;">
+                                                Du får detta meddelande eftersom du är registrerad användare på Kollin.
+                                            </p>
+                                            
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                    <!-- FOOTER PREVIEW END -->
+                </div>
+            </div>
+
+            <button class="copy-btn" onclick="copyToClipboard('footer-code')">📋 Copy Footer Code</button>
+            <div class="code-block" id="footer-code">
+                <pre>&lt;!-- Kollin Email Footer Component --&gt;
+&lt;table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%"&gt;
+    &lt;tr&gt;
+        &lt;td style="background-color: #ffffff; padding: 0 20px 64px 20px;" class="darkmode-bg"&gt;
+            &lt;table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%"&gt;
+                &lt;tr&gt;
+                    &lt;td style="background-color: #F9FAFB; border-radius: 34px; padding: 40px; font-family: 'proxima-nova', sans-serif; font-size: 12px; font-weight: 400; line-height: 20px; color: #575f6a; text-align: center;" class="content-container footer"&gt;
+                        
+                        &lt;!-- Social Icons --&gt;
+                        &lt;p style="margin: 0 0 24px 0;"&gt;
+                            &lt;a href="https://www.facebook.com/kollin.io" style="text-decoration: none; margin: 0 8px;"&gt;
+                                &lt;img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons@v9/icons/facebook.svg" alt="Facebook" width="32" height="32" style="filter: invert(27%) sepia(51%) saturate(2878%) hue-rotate(346deg) brightness(104%) contrast(97%);"&gt;
+                            &lt;/a&gt;
+                            &lt;a href="https://www.youtube.com/channel/UCwOemjj0Vvrm-Iju0anP6ww" style="text-decoration: none; margin: 0 8px;"&gt;
+                                &lt;img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons@v9/icons/youtube.svg" alt="YouTube" width="32" height="32" style="filter: invert(27%) sepia(51%) saturate(2878%) hue-rotate(346deg) brightness(104%) contrast(97%);"&gt;
+                            &lt;/a&gt;
+                            &lt;a href="https://instagram.com/kollin.io" style="text-decoration: none; margin: 0 8px;"&gt;
+                                &lt;img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons@v9/icons/instagram.svg" alt="Instagram" width="32" height="32" style="filter: invert(27%) sepia(51%) saturate(2878%) hue-rotate(346deg) brightness(104%) contrast(97%);"&gt;
+                            &lt;/a&gt;
+                            &lt;a href="https://www.tiktok.com/@kollin.io" style="text-decoration: none; margin: 0 8px;"&gt;
+                                &lt;img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons@v9/icons/tiktok.svg" alt="TikTok" width="32" height="32" style="filter: invert(27%) sepia(51%) saturate(2878%) hue-rotate(346deg) brightness(104%) contrast(97%);"&gt;
+                            &lt;/a&gt;
+                        &lt;/p&gt;
+                        
+                        &lt;!-- Navigation Links --&gt;
+                        &lt;p style="margin: 0 0 6px 0;"&gt;
+                            &lt;a href="https://kollin.io/login" style="color: #86002A; font-weight: 400; text-decoration: none;"&gt;Logga in på Kollin&lt;/a&gt;
+                            &lt;span&gt;&amp;nbsp;&amp;bull;&amp;nbsp;&lt;/span&gt;
+                            &lt;a href="https://kollin.io/unsubscribe" style="color: #86002A; font-weight: 400; text-decoration: none;"&gt;Avsluta prenumeration&lt;/a&gt;
+                        &lt;/p&gt;
+                        
+                        &lt;p style="margin: 0 0 6px 0;"&gt;
+                            &lt;a href="https://kollin.io/privacy" style="color: #86002A; font-weight: 400; text-decoration: none;"&gt;Integritetspolicy&lt;/a&gt;
+                            &lt;span&gt;&amp;nbsp;&amp;bull;&amp;nbsp;&lt;/span&gt;
+                            &lt;a href="https://kollin.io/terms" style="color: #86002A; font-weight: 400; text-decoration: none;"&gt;Användarvillkor&lt;/a&gt;
+                            &lt;span&gt;&amp;nbsp;&amp;bull;&amp;nbsp;&lt;/span&gt;
+                            &lt;a href="mailto:contact@kollin.io" style="color: #86002A; font-weight: 400; text-decoration: none;"&gt;Kontakta oss&lt;/a&gt;
+                        &lt;/p&gt;
+                        
+                        &lt;!-- Company Information --&gt;
+                        &lt;p style="margin: 0 0 6px 0;"&gt;
+                            Crash Course Sverige AB &amp;nbsp;&amp;bull;&amp;nbsp; Org.nr: 559039-3483&lt;br&gt;
+                            St Göransgatan 63, 112 38 Stockholm
+                        &lt;/p&gt;
+                        
+                        &lt;p style="margin: 0;"&gt;
+                            Du får detta meddelande eftersom du är registrerad användare på Kollin.
+                        &lt;/p&gt;
+                        
+                    &lt;/td&gt;
+                &lt;/tr&gt;
+            &lt;/table&gt;
+        &lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/table&gt;</pre>
+            </div>
+
+            <div class="usage-note">
+                <strong>💡 Usage:</strong> Place this at the bottom of every email template. Includes all social media links from your accounts: <a href="https://www.facebook.com/kollin.io">Facebook</a>, <a href="https://www.youtube.com/channel/UCwOemjj0Vvrm-Iju0anP6ww">YouTube</a>, <a href="https://instagram.com/kollin.io">Instagram</a>, and <a href="https://www.tiktok.com/@kollin.io">TikTok</a>.
+            </div>
+        </div>
+
+        <!-- CTA Button Component -->
+        <div class="component-section">
+            <h2 class="component-title">🔥 CTA Button Components</h2>
+            
+            <div class="preview">
+                <div class="email-preview" style="padding: 2rem; text-align: center;">
+                    <!-- Primary CTA -->
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin: 0 auto 1rem;">
+                        <tr>
+                            <td style="border-radius: 8px; background: #FA1C0C; text-align: center;" class="button-td-primary">
+                                <a href="https://kollin.io" style="background: #FA1C0C; border: 2px solid #FA1C0C; font-family: 'proxima-nova', sans-serif; font-size: 16px; line-height: 16px; text-decoration: none; padding: 12px 24px; color: #ffffff; display: block; border-radius: 8px; font-weight: 600;" class="button-a-primary">
+                                    🚀 Kom igång med Kollin
+                                </a>
+                            </td>
+                        </tr>
+                    </table>
+                    
+                    <!-- Secondary CTA -->
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin: 0 auto;">
+                        <tr>
+                            <td style="border-radius: 8px; background: #86002A; text-align: center;" class="button-td-secondary">
+                                <a href="https://kollin.io/premium" style="background: #86002A; border: 2px solid #86002A; font-family: 'proxima-nova', sans-serif; font-size: 16px; line-height: 16px; text-decoration: none; padding: 12px 24px; color: #ffffff; display: block; border-radius: 8px; font-weight: 600;" class="button-a-secondary">
+                                    💎 Uppgradera till Premium
+                                </a>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <button class="copy-btn" onclick="copyToClipboard('cta-code')">📋 Copy CTA Button Code</button>
+            <div class="code-block" id="cta-code">
+                <pre>&lt;!-- Primary CTA Button --&gt;
+&lt;table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin: 0 auto;"&gt;
+    &lt;tr&gt;
+        &lt;td style="border-radius: 8px; background: #FA1C0C; text-align: center;" class="button-td-primary"&gt;
+            &lt;a href="YOUR_LINK_HERE" style="background: #FA1C0C; border: 2px solid #FA1C0C; font-family: 'proxima-nova', sans-serif; font-size: 16px; line-height: 16px; text-decoration: none; padding: 12px 24px; color: #ffffff; display: block; border-radius: 8px; font-weight: 600;" class="button-a-primary"&gt;
+                YOUR_BUTTON_TEXT
+            &lt;/a&gt;
+        &lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/table&gt;
+
+&lt;!-- Secondary CTA Button --&gt;
+&lt;table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin: 0 auto;"&gt;
+    &lt;tr&gt;
+        &lt;td style="border-radius: 8px; background: #86002A; text-align: center;" class="button-td-secondary"&gt;
+            &lt;a href="YOUR_LINK_HERE" style="background: #86002A; border: 2px solid #86002A; font-family: 'proxima-nova', sans-serif; font-size: 16px; line-height: 16px; text-decoration: none; padding: 12px 24px; color: #ffffff; display: block; border-radius: 8px; font-weight: 600;" class="button-a-secondary"&gt;
+                YOUR_BUTTON_TEXT
+            &lt;/a&gt;
+        &lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/table&gt;</pre>
+            </div>
+
+            <div class="usage-note">
+                <strong>💡 Usage:</strong> Replace YOUR_LINK_HERE and YOUR_BUTTON_TEXT with your actual content. Use primary (red) for main actions, secondary (burgundy) for supporting actions.
+            </div>
+        </div>
+
+        <!-- Sign-off Component -->
+        <div class="component-section">
+            <h2 class="component-title">✍️ Sign-off Component</h2>
+            
+            <div class="preview">
+                <div class="email-preview">
+                    <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                        <tr>
+                            <td style="padding: 0 20px;" class="darkmode-bg">
+                                <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+                                    <tr>
+                                        <td style="padding: 40px 40px 40px 40px; font-family: 'proxima-nova', sans-serif; font-size: 14px; font-weight: 400; line-height: 20px; color: #575f6a; text-align: left;">
+                                            <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMjAiIGZpbGw9IiNFNzU1MkIiLz4KPHA+PC9wPgo8L3N2Zz4K" alt="Kollin Team" width="40" height="40" style="margin: 0; border-radius: 50%;" />
+                                            <p style="margin: 14px 0 0 0;">
+                                                <strong style="color: #2A0205;">Med kärlek</strong> ❤️,<br>
+                                                Kollin-teamet
+                                            </p>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <button class="copy-btn" onclick="copyToClipboard('signoff-code')">📋 Copy Sign-off Code</button>
+            <div class="code-block" id="signoff-code">
+                <pre>&lt;!-- Kollin Sign-off Component --&gt;
+&lt;table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%"&gt;
+    &lt;tr&gt;
+        &lt;td style="padding: 0 20px;" class="darkmode-bg"&gt;
+            &lt;table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%"&gt;
+                &lt;tr&gt;
+                    &lt;td style="padding: 40px 40px 40px 40px; font-family: 'proxima-nova', sans-serif; font-size: 14px; font-weight: 400; line-height: 20px; color: #575f6a; text-align: left;"&gt;
+                        &lt;img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMjAiIGZpbGw9IiNFNzU1MkIiLz4KPHA+PC9wPgo8L3N2Zz4K" alt="Kollin Team" width="40" height="40" style="margin: 0; border-radius: 50%;" /&gt;
+                        &lt;p style="margin: 14px 0 0 0;"&gt;
+                            &lt;strong style="color: #2A0205;"&gt;Med kärlek&lt;/strong&gt; ❤️,&lt;br&gt;
+                            Kollin-teamet
+                        &lt;/p&gt;
+                    &lt;/td&gt;
+                &lt;/tr&gt;
+            &lt;/table&gt;
+        &lt;/td&gt;
+    &lt;/tr&gt;
+&lt;/table&gt;</pre>
+            </div>
+
+            <div class="usage-note">
+                <strong>💡 Usage:</strong> Place this before the footer for a personal touch. Uses Swedish "Med kärlek" (With love) for authentic local connection.
+            </div>
+        </div>
+
+        <!-- Usage Instructions -->
+        <div class="component-section">
+            <h2 class="component-title">📖 How to Use These Components</h2>
+            
+            <div style="background: var(--gray-50); padding: 2rem; border-radius: 12px;">
+                <h3 style="color: var(--kollin-burgundy); margin-bottom: 1rem;">🎯 In Customer.io:</h3>
+                <ol style="color: var(--text-secondary); line-height: 1.8;">
+                    <li><strong>Copy the HTML code</strong> from any component above</li>
+                    <li><strong>Paste into your Customer.io email template</strong> in the appropriate section</li>
+                    <li><strong>Customize links and text</strong> as needed for your campaign</li>
+                    <li><strong>Test with different user types</strong> using your mock user data</li>
+                </ol>
+
+                <h3 style="color: var(--kollin-burgundy); margin: 2rem 0 1rem 0;">🎨 Component Order:</h3>
+                <ol style="color: var(--text-secondary); line-height: 1.8;">
+                    <li><strong>Header Component</strong> - Always first</li>
+                    <li><strong>Your email content</strong> - Main message body</li>
+                    <li><strong>CTA Buttons</strong> - Where appropriate in content</li>
+                    <li><strong>Sign-off Component</strong> - Before footer</li>
+                    <li><strong>Footer Component</strong> - Always last</li>
+                </ol>
+
+                <h3 style="color: var(--kollin-burgundy); margin: 2rem 0 1rem 0;">🔗 Social Media Links:</h3>
+                <ul style="color: var(--text-secondary); line-height: 1.8;">
+                    <li><strong>Facebook:</strong> <a href="https://www.facebook.com/kollin.io" style="color: var(--bloody-mary);">https://www.facebook.com/kollin.io</a></li>
+                    <li><strong>YouTube:</strong> <a href="https://www.youtube.com/channel/UCwOemjj0Vvrm-Iju0anP6ww" style="color: var(--bloody-mary);">https://www.youtube.com/channel/UCwOemjj0Vvrm-Iju0anP6ww</a></li>
+                    <li><strong>Instagram:</strong> <a href="https://instagram.com/kollin.io" style="color: var(--bloody-mary);">https://instagram.com/kollin.io</a></li>
+                    <li><strong>TikTok:</strong> <a href="https://www.tiktok.com/@kollin.io" style="color: var(--bloody-mary);">https://www.tiktok.com/@kollin.io</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function copyToClipboard(elementId) {
+            const element = document.getElementById(elementId);
+            const text = element.querySelector('pre').textContent;
+            
+            navigator.clipboard.writeText(text).then(function() {
+                // Show success feedback
+                const button = element.previousElementSibling;
+                const originalText = button.textContent;
+                button.textContent = '✅ Copied!';
+                button.style.background = 'var(--success-500)';
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.style.background = 'var(--bloody-mary)';
+                }, 2000);
+            }).catch(function(err) {
+                console.error('Could not copy text: ', err);
+                alert('Copy failed. Please select and copy manually.');
+            });
+        }
+    </script>
+</body>
+</html>

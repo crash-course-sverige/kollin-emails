@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Välkommen till Kollin</title>
+    <style>
+        /* Kollin Brand Styles */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "proxima-nova", "Proxima Nova", "Helvetica Neue", Arial, sans-serif;
+            background-color: #F9FAFB;
+            color: #575f6a;
+            line-height: 1.6;
+        }
+        
+        .email-container {
+            max-width: 640px;
+            margin: 0 auto;
+            background-color: #ffffff;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2A0205 0%, #110102 100%);
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(250, 28, 12, 0.1) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+        
+        .logo {
+            position: relative;
+            z-index: 2;
+            margin-bottom: 20px;
+        }
+        
+        .header h1 {
+            color: #ffffff;
+            font-size: 36px;
+            font-weight: 600;
+            margin: 0;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .header p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 18px;
+            margin: 10px 0 0 0;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .greeting {
+            font-size: 18px;
+            color: #2A0205;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        .intro-text {
+            font-size: 16px;
+            line-height: 28px;
+            color: #575f6a;
+            margin-bottom: 30px;
+        }
+        
+        .value-props {
+            background-color: #FCFCFD;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px 0;
+            border-left: 4px solid #FA1C0C;
+        }
+        
+        .value-props h3 {
+            color: #2A0205;
+            font-size: 20px;
+            font-weight: 600;
+            margin: 0 0 20px 0;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .feature-list li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+            font-size: 16px;
+            line-height: 24px;
+        }
+        
+        .feature-list li::before {
+            content: '✨';
+            position: absolute;
+            left: 0;
+            top: 8px;
+        }
+        
+        .cta-section {
+            text-align: center;
+            margin: 40px 0;
+            padding: 30px;
+            background: linear-gradient(135deg, #FA1C0C 0%, #E21001 100%);
+            border-radius: 12px;
+        }
+        
+        .cta-text {
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: #ffffff;
+            color: #FA1C0C;
+            font-weight: 600;
+            font-size: 16px;
+            padding: 14px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            border: 2px solid #ffffff;
+            transition: all 0.3s ease;
+        }
+        
+        .cta-button:hover {
+            background-color: transparent;
+            color: #ffffff;
+        }
+        
+        .next-steps {
+            background-color: #F9FAFB;
+            border-radius: 12px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+        
+        .next-steps h3 {
+            color: #2A0205;
+            font-size: 18px;
+            font-weight: 600;
+            margin: 0 0 20px 0;
+        }
+        
+        .step {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px 0;
+        }
+        
+        .step-number {
+            background-color: #FA1C0C;
+            color: #ffffff;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 12px;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .step-text {
+            font-size: 14px;
+            color: #575f6a;
+        }
+        
+        .footer {
+            background-color: #F9FAFB;
+            border-radius: 34px;
+            padding: 40px;
+            text-align: center;
+            font-size: 12px;
+            color: #575f6a;
+            margin-top: 40px;
+        }
+        
+        .footer a {
+            color: #86002A;
+            text-decoration: none;
+        }
+        
+        .social-links {
+            margin-bottom: 20px;
+        }
+        
+        .social-links a {
+            margin: 0 10px;
+            color: #86002A;
+            text-decoration: none;
+        }
+        
+        /* Mobile Responsive */
+        @media screen and (max-width: 480px) {
+            .header {
+                padding: 40px 20px;
+            }
+            
+            .header h1 {
+                font-size: 28px;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .value-props,
+            .next-steps {
+                padding: 20px;
+            }
+            
+            .cta-section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <!-- Kollin Logo would go here -->
+                <img src="https://kollin.se/assets/logo-white.svg" alt="Kollin" width="120" height="40" style="display: block; margin: 0 auto;">
+            </div>
+            <h1>Välkommen till Kollin!</h1>
+            <p>Sveriges smartaste studieplattform</p>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content">
+            <!-- Personalized Greeting -->
+            <div class="greeting">
+                Hej {{#if customer.first_name}}{{customer.first_name}}{{else}}Kristofer{{/if}}!
+            </div>
+
+            <!-- Introduction -->
+            <div class="intro-text">
+                Välkommen till Kollin! Vi är glada att du valt att förbättra dina studier med oss.
+
+                {{#if customer.school_name}}{{#if customer.program_name}}
+                Som {{customer.program_name}}-student på {{customer.school_name}} kommer du att märka att våra verktyg är specialanpassade för svenska universitetskurser.
+                {{else}}
+                Som student på {{customer.school_name}} kommer du att uppskatta våra verktyg som är anpassade för svenska universitet.
+                {{/if}}{{else}}
+                Som universitetsstudent i Sverige har vi skapat verktyg som passar just dina behov.
+                {{/if}}
+            </div>
+
+            <!-- Value Proposition -->
+            <div class="value-props">
+                <h3>Vad gör Kollin unikt?</h3>
+                <ul class="feature-list">
+                    <li><strong>AI-studieassistent</strong> som förstår svenska universitetskurser</li>
+                    <li><strong>Personliga studiestrategier</strong> baserade på din studietakt</li>
+                    <li><strong>Studiegrupper</strong> med studenter från ditt program</li>
+                    <li><strong>Framstegsanalys</strong> som hjälper dig nå dina mål</li>
+                    <li><strong>24/7 tillgänglighet</strong> när du behöver hjälp som mest</li>
+                </ul>
+            </div>
+
+            <!-- Call to Action -->
+            <div class="cta-section">
+                <div class="cta-text">
+                    Redo att förbättra dina studieresultat?
+                </div>
+                <a href="https://kollin.se/onboarding/start?utm_source=email&utm_campaign=welcome&utm_medium=cta" class="cta-button">
+                    Kom igång nu (2 minuter)
+                </a>
+            </div>
+
+            <!-- Next Steps -->
+            <div class="next-steps">
+                <h3>Vad händer härnäst?</h3>
+                
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-text">
+                        <strong>Idag:</strong> Slutför din profil och sätt dina studiemål (2 min)
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-text">
+                        <strong>Imorgon:</strong> Träffa din personliga AI-studieassistent
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-text">
+                        <strong>Dag 3:</strong> Genomför din första framgångsrika studiesession
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-text">
+                        <strong>Dag 5:</strong> Anslut till studiegrupper med andra studenter
+                    </div>
+                </div>
+            </div>
+
+            <!-- Academic Context -->
+            {{#if (contains customer.program_name "ingenjör")}}
+            <div class="intro-text">
+                <strong>För ingenjörsstudenter:</strong> Våra AI-algoritmer hjälper dig att behärska komplexa matematiska koncept och tekniska problem. Många KTH- och Chalmers-studenter har redan förbättrat sina betyg med 1-2 steg.
+            </div>
+            {{else}}{{#if (contains customer.program_name "psykologi")}}
+            <div class="intro-text">
+                <strong>För psykologistudenter:</strong> Vår AI-assistent hjälper dig att förstå komplexa teorier, memorera forskningsresultat och koppla samman olika psykologiska perspektiv.
+            </div>
+            {{else}}{{#if (contains customer.program_name "medicin")}}
+            <div class="intro-text">
+                <strong>För medicinstudenter:</strong> Specialanpassade verktyg för att memorera anatomiska termer, förstå patofysiologi och förbereda dig för kliniska situationer.
+            </div>
+            {{/if}}{{/if}}{{/if}}
+
+            <!-- Closing -->
+            <div class="intro-text">
+                Vi är här för att stötta dig genom hela din studieresa. Om du har några frågor, tveka inte att höra av dig!
+                <br><br>
+                Lycka till med dina studier!<br>
+                <strong>Kollin-teamet</strong>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <!-- Social Links -->
+            <div class="social-links">
+                <a href="https://twitter.com/kollinse">Twitter</a>
+                <a href="https://linkedin.com/company/kollinse">LinkedIn</a>
+                <a href="https://instagram.com/kollinse">Instagram</a>
+            </div>
+
+            <!-- Links -->
+            <p style="margin: 0 0 6px 0;">
+                <a href="https://kollin.se/login">Logga in på Kollin</a>
+                <span>&nbsp;•&nbsp;</span>
+                <a href="https://kollin.se/unsubscribe">Avsluta prenumeration</a>
+            </p>
+
+            <p style="margin: 0 0 6px 0;">
+                <a href="https://kollin.se/privacy">Integritetspolicy</a>
+                <span>&nbsp;•&nbsp;</span>
+                <a href="https://kollin.se/terms">Användarvillkor</a>
+                <span>&nbsp;•&nbsp;</span>
+                <a href="mailto:contact@kollin.io">Kontakta oss</a>
+            </p>
+
+            <!-- Company Information -->
+            <p style="margin: 0 0 6px 0;">
+                Crash Course Sverige AB • Org.nr: 559039-3483<br>
+                St Göransgatan 63, 112 38 Stockholm
+            </p>
+
+            <p style="margin: 0;">
+                Du får detta meddelande eftersom du registrerade dig på Kollin.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

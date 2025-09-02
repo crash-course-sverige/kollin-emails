@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kollin Documentation Viewer</title>
+    <link rel="stylesheet" href="https://use.typekit.net/vai5tab.css" />
+    <!-- Marked.js for markdown parsing -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- Highlight.js for syntax highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <style>
+        :root {
+            --kollin-burgundy: #2A0205;
+            --kollin-burgundy-dark: #110102;
+            --bloody-mary: #FA1C0C;
+            --bloody-mary-dark: #E21001;
+            --bordeaux: #86002A;
+            --aperol: #E7552B;
+            --gray-25: #FCFCFD;
+            --gray-50: #F9FAFB;
+            --success-500: #12B76A;
+            --border-color: #EBEBED;
+            --text-primary: #2A0205;
+            --text-secondary: #575f6a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'proxima-nova', 'Proxima Nova', 'Helvetica Neue', Arial, sans-serif;
+            background: var(--gray-25);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .header {
+            background: white;
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(42, 2, 5, 0.05);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            width: 80px;
+            height: auto;
+        }
+
+        .header-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--kollin-burgundy);
+        }
+
+        .file-selector {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .file-tabs {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .file-tab {
+            padding: 0.5rem 1rem;
+            background: var(--gray-50);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            color: var(--text-secondary);
+        }
+
+        .file-tab:hover {
+            background: var(--bordeaux);
+            color: white;
+            border-color: var(--bordeaux);
+        }
+
+        .file-tab.active {
+            background: var(--bloody-mary);
+            color: white;
+            border-color: var(--bloody-mary);
+        }
+
+        .controls {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            background: white;
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn:hover {
+            background: var(--gray-50);
+        }
+
+        .btn.primary {
+            background: var(--bloody-mary);
+            color: white;
+            border-color: var(--bloody-mary);
+        }
+
+        .btn.primary:hover {
+            background: var(--bloody-mary-dark);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+            min-height: calc(100vh - 80px);
+        }
+
+        .sidebar {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(42, 2, 5, 0.05);
+            border: 1px solid var(--border-color);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .sidebar h3 {
+            color: var(--kollin-burgundy);
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .toc {
+            list-style: none;
+        }
+
+        .toc li {
+            margin-bottom: 0.5rem;
+        }
+
+        .toc a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            padding: 0.25rem 0;
+            display: block;
+            border-radius: 4px;
+            padding-left: 0.5rem;
+            transition: all 0.2s ease;
+        }
+
+        .toc a:hover {
+            color: var(--bloody-mary);
+            background: var(--gray-50);
+        }
+
+        .toc .level-2 {
+            padding-left: 1rem;
+        }
+
+        .toc .level-3 {
+            padding-left: 1.5rem;
+        }
+
+        .main-content {
+            background: white;
+            border-radius: 12px;
+            padding: 3rem;
+            box-shadow: 0 2px 10px rgba(42, 2, 5, 0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 4rem;
+            color: var(--text-secondary);
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--gray-50);
+            border-top: 3px solid var(--bloody-mary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Markdown Styling */
+        .markdown-content h1 {
+            color: var(--kollin-burgundy);
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--bloody-mary);
+        }
+
+        .markdown-content h2 {
+            color: var(--kollin-burgundy);
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 2rem 0 1rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .markdown-content h3 {
+            color: var(--bordeaux);
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 1.5rem 0 0.75rem 0;
+        }
+
+        .markdown-content h4 {
+            color: var(--text-primary);
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 1rem 0 0.5rem 0;
+        }
+
+        .markdown-content p {
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+
+        .markdown-content ul, .markdown-content ol {
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+        }
+
+        .markdown-content li {
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+        }
+
+        .markdown-content strong {
+            color: var(--kollin-burgundy);
+            font-weight: 600;
+        }
+
+        .markdown-content code {
+            background: var(--gray-50);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 0.9em;
+            color: var(--bordeaux);
+        }
+
+        .markdown-content pre {
+            background: var(--gray-50);
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1rem 0;
+            border: 1px solid var(--border-color);
+        }
+
+        .markdown-content pre code {
+            background: none;
+            padding: 0;
+            color: inherit;
+        }
+
+        .markdown-content blockquote {
+            border-left: 4px solid var(--bloody-mary);
+            padding-left: 1rem;
+            margin: 1rem 0;
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        .markdown-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .markdown-content th, .markdown-content td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .markdown-content th {
+            background: var(--gray-50);
+            font-weight: 600;
+            color: var(--kollin-burgundy);
+        }
+
+        .markdown-content a {
+            color: var(--bloody-mary);
+            text-decoration: none;
+        }
+
+        .markdown-content a:hover {
+            text-decoration: underline;
+        }
+
+        /* Fix for button overflow and long inline styles */
+        .markdown-content pre {
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            max-width: 100%;
+        }
+
+        .markdown-content code {
+            word-wrap: break-word;
+            white-space: pre-wrap;
+            max-width: 100%;
+            display: inline-block;
+        }
+
+        /* Ensure button containers don't overflow */
+        .markdown-content div[style*="background: #f9fafb"] {
+            overflow-x: auto;
+            max-width: 100%;
+        }
+
+        /* Make sure the main content container handles overflow */
+        .main-content {
+            overflow-x: auto;
+            max-width: 100%;
+        }
+
+        .markdown-content {
+            overflow-x: auto;
+            max-width: 100%;
+        }
+
+        /* Specific fixes for button examples */
+        .markdown-content div[style*="text-align: center"] {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            padding: 20px !important;
+        }
+
+        .markdown-content a[style*="background-color"] {
+            flex-shrink: 0;
+            margin: 4px !important;
+        }
+
+        /* Better code block handling */
+        .markdown-content pre code {
+            white-space: pre;
+            overflow-x: auto;
+            display: block;
+            padding: 0;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+                padding: 1rem;
+            }
+            
+            .sidebar {
+                position: static;
+                order: 2;
+            }
+            
+            .main-content {
+                padding: 2rem 1.5rem;
+            }
+            
+            .header-content {
+                padding: 0 1rem;
+            }
+            
+            .file-tabs {
+                order: 3;
+                width: 100%;
+            }
+            
+            /* Mobile button improvements */
+            .markdown-content div[style*="text-align: center"] {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .markdown-content a[style*="background-color"] {
+                width: 100%;
+                max-width: 280px;
+                text-align: center !important;
+                margin: 8px 0 !important;
+            }
+        }
+
+        /* Dark mode */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background: #0d1117;
+                color: #ffffff;
+            }
+            
+            .header, .sidebar, .main-content {
+                background: #21262d;
+                border-color: #30363d;
+            }
+            
+            .markdown-content h1, .markdown-content h2, .markdown-content h3 {
+                color: #ffffff;
+            }
+            
+            .markdown-content p, .markdown-content li {
+                color: #8b949e;
+            }
+            
+            .markdown-content code, .markdown-content pre {
+                background: #161b22;
+            }
+            
+            .file-tab {
+                background: #161b22;
+                border-color: #30363d;
+                color: #8b949e;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <svg class="logo" viewBox="0 0 162 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M54.4052 18.0059V23H51.9233V7.80575H54.4052V15.191L62.9709 7.80575H66.3306L60.5495 12.8604L68.8428 23H65.7252L58.4611 14.5554L54.4052 18.0059ZM69.8733 15.4331C69.8733 10.9233 74.7161 7.23067 80.6788 7.23067C86.6414 7.23067 91.454 10.9233 91.454 15.4331C91.454 19.943 86.6414 23.6053 80.6788 23.6053C74.7161 23.6053 69.8733 19.943 69.8733 15.4331ZM72.5368 15.4331C72.5368 18.702 76.1689 21.3353 80.6788 21.3353C85.1583 21.3353 88.7904 18.702 88.7904 15.4331C88.7904 12.134 85.1583 9.50073 80.6788 9.50073C76.1689 9.50073 72.5368 12.134 72.5368 15.4331ZM98.3854 7.80575V20.7602H110.704V23H95.843V7.80575H98.3854ZM116.12 7.80575V20.7602H128.439V23H113.578V7.80575H116.12ZM134.249 23H131.767V7.80575H134.249V23ZM142.488 23H140.006V7.13987L155.291 18.6415V7.80575H157.773V23.6053L142.488 12.0432V23Z" fill="currentColor"/>
+                    <path d="M36.7129 16.5143C36.3182 17.4893 35.6689 18.0083 34.9687 18.433C33.4282 19.3608 31.7732 19.2664 30.1562 19.0463C26.9734 18.6059 23.9434 17.3478 20.9261 16.074C18.5835 15.099 16.3173 13.8566 13.9493 12.9602C11.8232 12.1581 9.64611 11.7335 7.44359 12.6457C6.25957 13.1332 5.27926 13.9509 4.5663 15.2248C3.71331 16.7345 3.22952 16.703 2.44018 15.1304C1.53625 13.3533 0.874224 11.4818 0.810567 9.34312C0.721448 6.48089 1.63811 4.18484 4.05705 3.35134C5.11375 2.98964 6.22138 3.084 7.29081 3.28844C9.69702 3.76023 11.8613 5.01834 13.9238 6.52807C16.1391 8.14788 18.2525 9.97216 20.5186 11.4818C23.345 13.369 26.2605 15.036 29.3669 16.074C31.3148 16.7188 33.3009 17.0176 35.3124 16.8131C35.7708 16.766 36.2418 16.6086 36.7129 16.5143Z" fill="currentColor"/>
+                </svg>
+                <h1 class="header-title">Documentation</h1>
+            </div>
+            
+            <div class="file-selector">
+                <div class="file-tabs" id="file-tabs">
+                    <!-- Generated dynamically -->
+                </div>
+                
+                <div class="controls">
+                    <select id="file-selector" class="btn" onchange="switchFile(this.value)">
+                        <option value="">Select a file...</option>
+                    </select>
+                    <button class="btn" onclick="toggleTheme()">🌙 Dark</button>
+                    <a href="../index.html" class="btn primary">← Back to Hub</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="sidebar">
+            <h3>📋 Table of Contents</h3>
+            <ul class="toc" id="toc">
+                <!-- Generated dynamically -->
+            </ul>
+        </div>
+        
+        <div class="main-content">
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Loading documentation...</p>
+            </div>
+            <div class="markdown-content" id="content" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script>
+        const files = {
+            // Context files
+            '../context/kollin-brand-guidelines.md': '🎨 Brand Guidelines',
+            '../context/kollin-liquid-documentation.md': '💧 Liquid Documentation', 
+            '../context/writing-guidelines.md': '✍️ Writing Guidelines',
+            '../context/audience-segments.md': '👥 Audience Segments',
+            '../context/campaign-types.md': '🎯 Campaign Types',
+            
+            // Documentation files
+            '../docs/project-structure.md': '🏗️ Project Structure',
+            '../docs/best-practice.md': '✨ Best Practices',
+            
+            // Output files
+            '../output/drafts/welcome-email-setup-guide.md': '📧 Welcome Email Setup',
+            
+            // Root files
+            '../README.md': '📖 README',
+            'README.md': '🛠️ Tools README',
+            
+            // Test data
+            '../data/kollin-mock-users.json': '🧪 Mock User Data',
+            '../data/test-user.json': '👤 Test User'
+        };
+
+        let currentFile = '../context/kollin-brand-guidelines.md';
+
+        // Configure marked options
+        // Note: In marked v12+, HTML is allowed by default
+        marked.setOptions({
+            highlight: function(code, lang) {
+                if (lang && hljs.getLanguage(lang)) {
+                    return hljs.highlight(code, { language: lang }).value;
+                }
+                return hljs.highlightAuto(code).value;
+            },
+            breaks: true,
+            gfm: true
+        });
+
+        async function loadFile(filename) {
+            const loading = document.getElementById('loading');
+            const content = document.getElementById('content');
+            
+            loading.style.display = 'block';
+            content.style.display = 'none';
+            
+            try {
+                // Try API endpoint first, fallback to direct file access
+                let response;
+                let useAPI = false;
+                
+                try {
+                    // Clean filename for API (remove ../ prefix)
+                    const apiFilename = filename.startsWith('../') ? filename.substring(3) : filename;
+                    console.log(`🔍 Trying API endpoint: /api/markdown/${apiFilename}`);
+                    
+                    response = await fetch(`/api/markdown/${apiFilename}`);
+                    if (response.ok) {
+                        useAPI = true;
+                        console.log(`✅ API endpoint successful`);
+                    } else {
+                        console.log(`❌ API endpoint failed: ${response.status}`);
+                    }
+                } catch (apiError) {
+                    console.log(`❌ API error:`, apiError);
+                    // API not available, fallback to direct file access
+                }
+                
+                if (!useAPI) {
+                    console.log(`🔄 Falling back to direct file access: ${filename}`);
+                    response = await fetch(filename);
+                }
+                
+                if (!response.ok) throw new Error('File not found');
+                
+                if (useAPI) {
+                    // Use API response
+                    console.log(`🎨 Using server-rendered HTML from API`);
+                    const data = await response.json();
+                    
+                    if (data.type === 'markdown') {
+                        content.innerHTML = data.html;
+                    } else if (data.type === 'json') {
+                        const formattedJson = JSON.stringify(data.data, null, 2);
+                        content.innerHTML = `<pre><code class="language-json">${hljs.highlight(formattedJson, { language: 'json' }).value}</code></pre>`;
+                    } else {
+                        content.innerHTML = `<pre><code>${data.raw}</code></pre>`;
+                    }
+                } else {
+                    // Fallback to client-side rendering
+                    console.log(`⚠️ Using client-side markdown rendering (HTML may be sanitized)`);
+                    const text = await response.text();
+                    
+                    if (filename.endsWith('.json')) {
+                        const jsonData = JSON.parse(text);
+                        const formattedJson = JSON.stringify(jsonData, null, 2);
+                        content.innerHTML = `<pre><code class="language-json">${hljs.highlight(formattedJson, { language: 'json' }).value}</code></pre>`;
+                    } else {
+                        content.innerHTML = marked.parse(text);
+                    }
+                }
+                
+                // Generate table of contents
+                generateTOC();
+                
+                // Highlight code blocks
+                hljs.highlightAll();
+                
+                loading.style.display = 'none';
+                content.style.display = 'block';
+                
+            } catch (error) {
+                console.error('Error loading file:', error);
+                content.innerHTML = `
+                    <div style="text-align: center; padding: 4rem; color: var(--text-secondary);">
+                        <h2>📄 File not found</h2>
+                        <p>Could not load ${filename}</p>
+                        <p style="font-size: 0.9rem; margin-top: 1rem;">Make sure the file exists and the server is running.</p>
+                        <p style="font-size: 0.8rem; margin-top: 0.5rem; color: var(--text-secondary);">Try running: <code>pnpm dev</code></p>
+                    </div>
+                `;
+                loading.style.display = 'none';
+                content.style.display = 'block';
+            }
+        }
+
+        function generateTOC() {
+            const toc = document.getElementById('toc');
+            const headings = document.querySelectorAll('.markdown-content h1, .markdown-content h2, .markdown-content h3');
+            
+            toc.innerHTML = '';
+            
+            headings.forEach((heading, index) => {
+                const id = `heading-${index}`;
+                heading.id = id;
+                
+                const li = document.createElement('li');
+                const a = document.createElement('a');
+                a.href = `#${id}`;
+                a.textContent = heading.textContent;
+                a.className = `level-${heading.tagName.charAt(1)}`;
+                
+                li.appendChild(a);
+                toc.appendChild(li);
+            });
+        }
+
+        function switchFile(filename) {
+            if (!filename) return;
+            
+            currentFile = filename;
+            
+            // Update active tab
+            document.querySelectorAll('.file-tab').forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.dataset.file === filename) {
+                    tab.classList.add('active');
+                }
+            });
+            
+            // Update selector
+            const selector = document.getElementById('file-selector');
+            selector.value = filename;
+            
+            loadFile(filename);
+        }
+
+        function initializeUI() {
+            const fileTabsContainer = document.getElementById('file-tabs');
+            const fileSelector = document.getElementById('file-selector');
+            
+            // Clear existing content
+            fileTabsContainer.innerHTML = '';
+            fileSelector.innerHTML = '<option value="">Select a file...</option>';
+            
+            // Group files by category
+            const categories = {
+                'Context': [],
+                'Documentation': [],
+                'Output': [],
+                'Root': [],
+                'Data': []
+            };
+            
+            Object.entries(files).forEach(([path, name]) => {
+                if (path.includes('/context/')) {
+                    categories.Context.push([path, name]);
+                } else if (path.includes('/docs/')) {
+                    categories.Documentation.push([path, name]);
+                } else if (path.includes('/output/')) {
+                    categories.Output.push([path, name]);
+                } else if (path.includes('/data/')) {
+                    categories.Data.push([path, name]);
+                } else {
+                    categories.Root.push([path, name]);
+                }
+            });
+            
+            // Create tabs for most important files
+            const importantFiles = [
+                '../context/kollin-brand-guidelines.md',
+                '../context/kollin-liquid-documentation.md',
+                '../docs/project-structure.md',
+                '../output/drafts/welcome-email-setup-guide.md'
+            ];
+            
+            importantFiles.forEach((path, index) => {
+                if (files[path]) {
+                    const tab = document.createElement('a');
+                    tab.href = '#';
+                    tab.className = `file-tab ${index === 0 ? 'active' : ''}`;
+                    tab.dataset.file = path;
+                    tab.textContent = files[path];
+                    tab.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        switchFile(path);
+                    });
+                    fileTabsContainer.appendChild(tab);
+                }
+            });
+            
+            // Populate selector with all files, grouped
+            Object.entries(categories).forEach(([category, categoryFiles]) => {
+                if (categoryFiles.length > 0) {
+                    const optgroup = document.createElement('optgroup');
+                    optgroup.label = category;
+                    
+                    categoryFiles.forEach(([path, name]) => {
+                        const option = document.createElement('option');
+                        option.value = path;
+                        option.textContent = name;
+                        optgroup.appendChild(option);
+                    });
+                    
+                    fileSelector.appendChild(optgroup);
+                }
+            });
+        }
+
+        function toggleTheme() {
+            document.body.style.filter = document.body.style.filter === 'invert(1) hue-rotate(180deg)' ? '' : 'invert(1) hue-rotate(180deg)';
+        }
+
+        // Smooth scrolling for TOC links
+        document.addEventListener('click', (e) => {
+            if (e.target.matches('.toc a')) {
+                e.preventDefault();
+                const target = document.querySelector(e.target.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        });
+
+        // URL parameter handling
+        function getFileFromURL() {
+            const params = new URLSearchParams(window.location.search);
+            const file = params.get('file');
+            return file && files[file] ? file : currentFile;
+        }
+
+        function updateURL(filename) {
+            const url = new URL(window.location);
+            url.searchParams.set('file', filename);
+            window.history.replaceState({}, '', url);
+        }
+
+        // Initialize everything
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeUI();
+            const fileToLoad = getFileFromURL();
+            switchFile(fileToLoad);
+        });
+
+        // Update URL when file changes
+        const originalSwitchFile = switchFile;
+        switchFile = function(filename) {
+            originalSwitchFile(filename);
+            updateURL(filename);
+        };
+    </script>
+</body>
+</html>

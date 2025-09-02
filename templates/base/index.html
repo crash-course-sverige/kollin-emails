@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kollin Email Templates - Design System</title>
+    <link rel="stylesheet" href="https://use.typekit.net/vai5tab.css" />
+    <style>
+        :root {
+            --kollin-burgundy: #2A0205;
+            --kollin-burgundy-dark: #110102;
+            --bloody-mary: #FA1C0C;
+            --bloody-mary-dark: #E21001;
+            --bordeaux: #86002A;
+            --aperol: #E7552B;
+            --gray-25: #FCFCFD;
+            --gray-50: #F9FAFB;
+            --success-500: #12B76A;
+            --border-color: #EBEBED;
+            --text-primary: #2A0205;
+            --text-secondary: #575f6a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'proxima-nova', 'Proxima Nova', 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, var(--gray-25) 0%, var(--gray-50) 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem 0;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(42, 2, 5, 0.1);
+        }
+
+        .logo {
+            width: 120px;
+            height: auto;
+            margin-bottom: 1rem;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--kollin-burgundy);
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(42, 2, 5, 0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--bloody-mary);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .section {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--kollin-burgundy);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 2rem;
+            background: var(--bloody-mary);
+            border-radius: 2px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(42, 2, 5, 0.1);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(42, 2, 5, 0.15);
+        }
+
+        .card-thumbnail {
+            width: 100%;
+            height: 200px;
+            background: var(--gray-50);
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .card-thumbnail iframe {
+            width: 100%;
+            height: 400px;
+            border: none;
+            transform: scale(0.5);
+            transform-origin: top left;
+            pointer-events: none;
+        }
+
+        .card-thumbnail::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(42, 2, 5, 0.05) 100%);
+            pointer-events: none;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--kollin-burgundy);
+            margin-bottom: 0.5rem;
+        }
+
+        .card-description {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .card-meta {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            background: var(--gray-50);
+            color: var(--text-secondary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .tag.primary {
+            background: var(--bloody-mary);
+            color: white;
+        }
+
+        .tag.secondary {
+            background: var(--bordeaux);
+            color: white;
+        }
+
+        .tag.accent {
+            background: var(--aperol);
+            color: white;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--bloody-mary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--bloody-mary-dark);
+        }
+
+        .btn-secondary {
+            background: var(--bordeaux);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #6B0020;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--kollin-burgundy);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--kollin-burgundy);
+            background: var(--kollin-burgundy);
+            color: white;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .resource-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(42, 2, 5, 0.05);
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .resource-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--gray-50);
+            border-radius: 12px;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 3rem;
+            background: white;
+            border-radius: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .card-actions {
+                flex-direction: column;
+            }
+        }
+
+        /* Dark mode support */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background: linear-gradient(135deg, #0d1117 0%, #21262d 100%);
+                color: #ffffff;
+            }
+            
+            .header, .card, .stat-card, .resource-card, .footer {
+                background: #21262d;
+                border-color: #30363d;
+            }
+            
+            .card-thumbnail {
+                background: #0d1117;
+            }
+            
+            .tag {
+                background: #30363d;
+                color: #8b949e;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <svg class="logo" viewBox="0 0 162 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M54.4052 18.0059V23H51.9233V7.80575H54.4052V15.191L62.9709 7.80575H66.3306L60.5495 12.8604L68.8428 23H65.7252L58.4611 14.5554L54.4052 18.0059ZM69.8733 15.4331C69.8733 10.9233 74.7161 7.23067 80.6788 7.23067C86.6414 7.23067 91.454 10.9233 91.454 15.4331C91.454 19.943 86.6414 23.6053 80.6788 23.6053C74.7161 23.6053 69.8733 19.943 69.8733 15.4331ZM72.5368 15.4331C72.5368 18.702 76.1689 21.3353 80.6788 21.3353C85.1583 21.3353 88.7904 18.702 88.7904 15.4331C88.7904 12.134 85.1583 9.50073 80.6788 9.50073C76.1689 9.50073 72.5368 12.134 72.5368 15.4331ZM98.3854 7.80575V20.7602H110.704V23H95.843V7.80575H98.3854ZM116.12 7.80575V20.7602H128.439V23H113.578V7.80575H116.12ZM134.249 23H131.767V7.80575H134.249V23ZM142.488 23H140.006V7.13987L155.291 18.6415V7.80575H157.773V23.6053L142.488 12.0432V23Z" fill="currentColor"/>
+                <path d="M36.7129 16.5143C36.3182 17.4893 35.6689 18.0083 34.9687 18.433C33.4282 19.3608 31.7732 19.2664 30.1562 19.0463C26.9734 18.6059 23.9434 17.3478 20.9261 16.074C18.5835 15.099 16.3173 13.8566 13.9493 12.9602C11.8232 12.1581 9.64611 11.7335 7.44359 12.6457C6.25957 13.1332 5.27926 13.9509 4.5663 15.2248C3.71331 16.7345 3.22952 16.703 2.44018 15.1304C1.53625 13.3533 0.874224 11.4818 0.810567 9.34312C0.721448 6.48089 1.63811 4.18484 4.05705 3.35134C5.11375 2.98964 6.22138 3.084 7.29081 3.28844C9.69702 3.76023 11.8613 5.01834 13.9238 6.52807C16.1391 8.14788 18.2525 9.97216 20.5186 11.4818C23.345 13.369 26.2605 15.036 29.3669 16.074C31.3148 16.7188 33.3009 17.0176 35.3124 16.8131C35.7708 16.766 36.2418 16.6086 36.7129 16.5143Z" fill="currentColor"/>
+            </svg>
+            <h1>Email Templates</h1>
+            <p>Professional email templates for Kollin's Customer.io campaigns. Built with Swedish university students in mind, featuring responsive design and comprehensive personalization.</p>
+            
+            <div class="stats">
+                <div class="stat-card">
+                    <span class="stat-number">3</span>
+                    <span class="stat-label">Email Templates</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">10</span>
+                    <span class="stat-label">Mock Users</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">2</span>
+                    <span class="stat-label">Theme Modes</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Mobile Ready</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Email Templates Section -->
+        <div class="section">
+            <h2 class="section-title">📧 Email Templates</h2>
+            <div class="cards-grid">
+                
+                <!-- Original GitHub Template -->
+                <div class="card">
+                    <div class="card-thumbnail">
+                        <iframe src="email-template-decoded.html"></iframe>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Original GitHub Template</h3>
+                        <p class="card-description">The original GitHub newsletter template that serves as our foundation. Features modern design patterns and excellent email client compatibility.</p>
+                        <div class="card-meta">
+                            <span class="tag">Reference</span>
+                            <span class="tag">GitHub Style</span>
+                            <span class="tag">Dark Mode</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="email-template-decoded.html" target="_blank" class="btn btn-outline">👀 Preview</a>
+                            <a href="email-template-decoded.html" download class="btn btn-secondary">📥 Download</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kollin Branded Template -->
+                <div class="card">
+                    <div class="card-thumbnail">
+                        <iframe src="kollin-email-template.html"></iframe>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Kollin Branded Template</h3>
+                        <p class="card-description">Fully customized template with Kollin branding, Swedish university context, and Proxima Nova typography. Ready for Customer.io integration.</p>
+                        <div class="card-meta">
+                            <span class="tag primary">Production Ready</span>
+                            <span class="tag secondary">Kollin Brand</span>
+                            <span class="tag accent">Swedish Context</span>
+                        </div>
+                        <div class="card-actions">
+                            <a href="kollin-email-template.html" target="_blank" class="btn btn-primary">🚀 Preview</a>
+                            <a href="kollin-email-template.html" download class="btn btn-secondary">📥 Download</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Future Template Placeholder -->
+                <div class="card" style="opacity: 0.7;">
+                    <div class="card-thumbnail" style="background: linear-gradient(45deg, var(--gray-50), var(--gray-25)); display: flex; align-items: center; justify-content: center; color: var(--text-secondary);">
+                        <div style="text-align: center;">
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">📝</div>
+                            <div>Coming Soon</div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Transactional Template</h3>
+                        <p class="card-description">Specialized template for transactional emails like password resets, course confirmations, and account notifications.</p>
+                        <div class="card-meta">
+                            <span class="tag">Coming Soon</span>
+                            <span class="tag">Transactional</span>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-outline" disabled>🔜 In Development</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Resources Section -->
+        <div class="section">
+            <h2 class="section-title">📚 Resources & Documentation</h2>
+            <div class="resources-grid">
+                
+                <div class="resource-card">
+                    <div class="resource-icon" style="background: var(--bloody-mary); color: white;">🎨</div>
+                    <h3 class="card-title">Brand Guidelines</h3>
+                    <p class="card-description">Complete Kollin brand guidelines including colors, typography, and component specifications.</p>
+                    <a href="kollin-brand-guidelines.md" target="_blank" class="btn btn-primary">View Guidelines</a>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-icon" style="background: var(--bordeaux); color: white;">💧</div>
+                    <h3 class="card-title">Liquid Documentation</h3>
+                    <p class="card-description">Comprehensive Liquid templating guide for Customer.io with Swedish-specific personalization patterns.</p>
+                    <a href="kollin-liquid-documentation.md" target="_blank" class="btn btn-primary">View Docs</a>
+                </div>
+
+                <div class="resource-card">
+                    <div class="resource-icon" style="background: var(--aperol); color: white;">👥</div>
+                    <h3 class="card-title">Mock User Data</h3>
+                    <p class="card-description">Test data with 10 diverse Swedish university student profiles for comprehensive email testing.</p>
+                    <a href="kollin-mock-users.json" target="_blank" class="btn btn-primary">View Data</a>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Quick Actions Section -->
+        <div class="section">
+            <h2 class="section-title">⚡ Quick Actions</h2>
+            <div style="background: white; padding: 2rem; border-radius: 16px; box-shadow: 0 4px 20px rgba(42, 2, 5, 0.1);">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+                    
+                    <div style="text-align: center; padding: 1rem;">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🎯</div>
+                        <h4 style="margin-bottom: 0.5rem; color: var(--kollin-burgundy);">Test in Customer.io</h4>
+                        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem;">Copy templates directly into Customer.io and test with mock user data.</p>
+                        <a href="https://fly.customer.io" target="_blank" class="btn btn-outline">Open Customer.io</a>
+                    </div>
+
+                    <div style="text-align: center; padding: 1rem;">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">📱</div>
+                        <h4 style="margin-bottom: 0.5rem; color: var(--kollin-burgundy);">Mobile Preview</h4>
+                        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem;">Test responsive design across different screen sizes and email clients.</p>
+                        <button class="btn btn-outline" onclick="toggleMobileView()">Toggle Mobile</button>
+                    </div>
+
+                    <div style="text-align: center; padding: 1rem;">
+                        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🌙</div>
+                        <h4 style="margin-bottom: 0.5rem; color: var(--kollin-burgundy);">Dark Mode</h4>
+                        <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1rem;">Preview how emails look in dark mode across different email clients.</p>
+                        <button class="btn btn-outline" onclick="toggleDarkMode()">Toggle Dark</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p><strong>Kollin Email Templates</strong> - Built for Swedish university students</p>
+            <p>Crash Course Sverige AB • Org.nr: 559039-3483 • St Göransgatan 63, 112 38 Stockholm</p>
+            <p><a href="mailto:contact@kollin.io" style="color: var(--bordeaux);">contact@kollin.io</a> • <a href="https://kollin.io" style="color: var(--bordeaux);">kollin.io</a></p>
+        </div>
+    </div>
+
+    <script>
+        function toggleMobileView() {
+            const iframes = document.querySelectorAll('iframe');
+            iframes.forEach(iframe => {
+                if (iframe.style.width === '375px') {
+                    iframe.style.width = '100%';
+                    iframe.style.transform = 'scale(0.5)';
+                } else {
+                    iframe.style.width = '375px';
+                    iframe.style.transform = 'scale(0.53)';
+                }
+            });
+        }
+
+        function toggleDarkMode() {
+            document.body.style.filter = document.body.style.filter === 'invert(1) hue-rotate(180deg)' ? '' : 'invert(1) hue-rotate(180deg)';
+        }
+
+        // Add smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Add loading animation for iframes
+        document.querySelectorAll('iframe').forEach(iframe => {
+            iframe.addEventListener('load', function() {
+                this.style.opacity = '1';
+            });
+            iframe.style.opacity = '0';
+            iframe.style.transition = 'opacity 0.3s ease';
+        });
+    </script>
+</body>
+</html>

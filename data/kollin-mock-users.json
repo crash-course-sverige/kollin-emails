@@ -1,0 +1,451 @@
+{
+  "mock_users": [
+    {
+      "id": 29433,
+      "cio_id": "a08c0601f218a38302",
+      "email": "maximegz@kth.se",
+      "first_name": "Maxime",
+      "last_name": "Zapata",
+      "onboarded": true,
+      "premium": false,
+      "admin": false,
+      "assistant": false,
+      "credits": 45,
+      "enrollment_year": 2023,
+      "environment": "production",
+      "school_id": 537,
+      "school_name": "Kungliga Tekniska högskolan",
+      "program_id": 2935,
+      "program_name": "Civilingenjörsutbildning i industriell ekonomi",
+      "created_at": 1727707133,
+      "_created_in_customerio_at": 1727707144,
+      "last_login": 1735689600,
+      "version": "99af39aba91659e68e8af2bee8f6a63298ba5cf9",
+      "anonymous_id": "c9716392-af93-4323-a7d9-2e21630053a1",
+      "recent_materials": [
+        {
+          "title": "Mikroekonomi Grundkurs",
+          "type": "course",
+          "last_accessed": 1735689600
+        },
+        {
+          "title": "Linjär Algebra",
+          "type": "flashcards",
+          "last_accessed": 1735603200
+        }
+      ],
+      "study_streak": 7,
+      "preferred_language": "sv"
+    },
+    {
+      "id": 29434,
+      "cio_id": "b18d1702g329b49403",
+      "email": "anna.lindberg@su.se",
+      "first_name": "Anna",
+      "last_name": "Lindberg",
+      "onboarded": true,
+      "premium": true,
+      "admin": false,
+      "assistant": false,
+      "credits": 120,
+      "enrollment_year": 2021,
+      "environment": "production",
+      "school_id": 101,
+      "school_name": "Stockholms universitet",
+      "program_id": 1205,
+      "program_name": "Kandidatprogram i psykologi",
+      "created_at": 1640995200,
+      "_created_in_customerio_at": 1640995211,
+      "last_login": 1735776000,
+      "version": "88bf28aba81548d57d7af1cdd7e5a52187ca4de8",
+      "anonymous_id": "d8827493-bg04-5434-b8e0-3f32741164b2",
+      "recent_materials": [
+        {
+          "title": "Kognitiv Psykologi",
+          "type": "notes",
+          "last_accessed": 1735776000
+        },
+        {
+          "title": "Statistik för Psykologer",
+          "type": "practice_test",
+          "last_accessed": 1735689600
+        },
+        {
+          "title": "Utvecklingspsykologi",
+          "type": "course",
+          "last_accessed": 1735603200
+        }
+      ],
+      "study_streak": 23,
+      "preferred_language": "sv",
+      "achievements": [
+        "study_streak_30",
+        "premium_member",
+        "course_completed_5"
+      ]
+    },
+    {
+      "id": 29435,
+      "cio_id": "c29e2803h440c50514",
+      "email": "erik.johansson@chalmers.se",
+      "first_name": "Erik",
+      "last_name": "Johansson",
+      "onboarded": false,
+      "premium": false,
+      "admin": false,
+      "assistant": true,
+      "credits": 0,
+      "enrollment_year": 2024,
+      "environment": "production",
+      "school_id": 302,
+      "school_name": "Chalmers tekniska högskola",
+      "program_id": 3021,
+      "program_name": "Civilingenjörsutbildning i datateknik",
+      "created_at": 1735689600,
+      "_created_in_customerio_at": 1735689611,
+      "last_login": 1735689600,
+      "version": "77ae17aba70437c46c6ae0bcc6d4a41076ba3cd7",
+      "anonymous_id": "e9938504-ch15-6545-c9f1-4g43852275c3",
+      "recent_materials": [],
+      "study_streak": 0,
+      "preferred_language": "sv",
+      "onboarding_step": "profile_setup"
+    },
+    {
+      "id": 29436,
+      "cio_id": "d30f3914i551d61625",
+      "email": "sofia.andersson@gu.se",
+      "first_name": "Sofia",
+      "last_name": "Andersson",
+      "onboarded": true,
+      "premium": true,
+      "admin": true,
+      "assistant": false,
+      "credits": 180,
+      "enrollment_year": 2020,
+      "environment": "production",
+      "school_id": 203,
+      "school_name": "Göteborgs universitet",
+      "program_id": 2034,
+      "program_name": "Juristprogrammet",
+      "created_at": 1609459200,
+      "_created_in_customerio_at": 1609459211,
+      "last_login": 1735862400,
+      "version": "66ad06aba69326b35b5ad9abb5c3a30965ba2bc6",
+      "anonymous_id": "f0049615-di26-7656-d0g2-5h54963386d4",
+      "recent_materials": [
+        {
+          "title": "Konstitutionell rätt",
+          "type": "course",
+          "last_accessed": 1735862400
+        },
+        {
+          "title": "Straffrätt",
+          "type": "notes",
+          "last_accessed": 1735776000
+        },
+        {
+          "title": "Civilrätt",
+          "type": "flashcards",
+          "last_accessed": 1735689600
+        }
+      ],
+      "study_streak": 45,
+      "preferred_language": "sv",
+      "achievements": [
+        "admin_user",
+        "study_streak_50",
+        "premium_member",
+        "course_completed_10"
+      ],
+      "admin_permissions": [
+        "user_management",
+        "content_moderation",
+        "system_analytics"
+      ]
+    },
+    {
+      "id": 29437,
+      "cio_id": "e41g4025j662e72736",
+      "email": "lars.nilsson@ltu.se",
+      "first_name": "Lars",
+      "last_name": "Nilsson",
+      "onboarded": true,
+      "premium": false,
+      "admin": false,
+      "assistant": false,
+      "credits": 90,
+      "enrollment_year": 2022,
+      "environment": "production",
+      "school_id": 404,
+      "school_name": "Luleå tekniska universitet",
+      "program_id": 4041,
+      "program_name": "Civilingenjörsutbildning i maskinteknik",
+      "created_at": 1672531200,
+      "_created_in_customerio_at": 1672531211,
+      "last_login": 1735171200,
+      "version": "55ac95aba58215a24a4ac8aba4b2a20854ba1ab5",
+      "anonymous_id": "g1150726-ej37-8767-e1h3-6i65074497e5",
+      "recent_materials": [
+        {
+          "title": "Termodynamik",
+          "type": "course",
+          "last_accessed": 1735171200
+        },
+        {
+          "title": "Hållfasthetslära",
+          "type": "practice_test",
+          "last_accessed": 1735084800
+        }
+      ],
+      "study_streak": 3,
+      "preferred_language": "sv",
+      "last_active_days_ago": 7
+    },
+    {
+      "id": 29438,
+      "cio_id": "f52h5136k773f83847",
+      "email": "maria.berg@umu.se",
+      "first_name": "Maria",
+      "last_name": "Berg",
+      "onboarded": true,
+      "premium": true,
+      "admin": false,
+      "assistant": false,
+      "credits": 75,
+      "enrollment_year": 2023,
+      "environment": "production",
+      "school_id": 505,
+      "school_name": "Umeå universitet",
+      "program_id": 5052,
+      "program_name": "Läkarprogrammet",
+      "created_at": 1693526400,
+      "_created_in_customerio_at": 1693526411,
+      "last_login": 1735689600,
+      "version": "44ab84aba47104913934ab7aba3b1a9743ba0aa4",
+      "anonymous_id": "h2261837-fk48-9878-f2i4-7j76185508f6",
+      "recent_materials": [
+        {
+          "title": "Anatomi och fysiologi",
+          "type": "course",
+          "last_accessed": 1735689600
+        },
+        {
+          "title": "Biokemi",
+          "type": "flashcards",
+          "last_accessed": 1735603200
+        },
+        {
+          "title": "Patologi",
+          "type": "notes",
+          "last_accessed": 1735516800
+        }
+      ],
+      "study_streak": 12,
+      "preferred_language": "sv",
+      "achievements": [
+        "premium_member",
+        "study_streak_10",
+        "course_completed_3"
+      ]
+    },
+    {
+      "id": 29439,
+      "cio_id": "g63i6247l884g94958",
+      "email": "johan.svensson@liu.se",
+      "first_name": "Johan",
+      "last_name": "Svensson",
+      "onboarded": true,
+      "premium": false,
+      "admin": false,
+      "assistant": false,
+      "credits": 30,
+      "enrollment_year": 2024,
+      "environment": "production",
+      "school_id": 606,
+      "school_name": "Linköpings universitet",
+      "program_id": 6063,
+      "program_name": "Kandidatprogram i matematik",
+      "created_at": 1704067200,
+      "_created_in_customerio_at": 1704067211,
+      "last_login": 1733097600,
+      "version": "33aa73aba36993802823aa6aba2a0a8632ba9993",
+      "anonymous_id": "i3372948-gl59-0989-g3j5-8k87296619g7",
+      "recent_materials": [
+        {
+          "title": "Analys I",
+          "type": "course",
+          "last_accessed": 1733097600
+        }
+      ],
+      "study_streak": 0,
+      "preferred_language": "sv",
+      "last_active_days_ago": 30,
+      "at_risk_churn": true
+    },
+    {
+      "id": 29440,
+      "cio_id": "h74j7358m995h05069",
+      "email": "emma.karlsson@mdu.se",
+      "first_name": "Emma",
+      "last_name": "Karlsson",
+      "onboarded": true,
+      "premium": true,
+      "admin": false,
+      "assistant": false,
+      "credits": 150,
+      "enrollment_year": 2021,
+      "environment": "production",
+      "school_id": 707,
+      "school_name": "Mälardalens universitet",
+      "program_id": 7074,
+      "program_name": "Kandidatprogram i företagsekonomi",
+      "created_at": 1630454400,
+      "_created_in_customerio_at": 1630454411,
+      "last_login": 1735776000,
+      "version": "22aa62aba25882691712aa5aba1a9975521ba8882",
+      "anonymous_id": "j4483059-hm60-1090-h4k6-9l98407720h8",
+      "recent_materials": [
+        {
+          "title": "Marknadsföring",
+          "type": "course",
+          "last_accessed": 1735776000
+        },
+        {
+          "title": "Redovisning",
+          "type": "practice_test",
+          "last_accessed": 1735689600
+        },
+        {
+          "title": "Finansiering",
+          "type": "notes",
+          "last_accessed": 1735603200
+        }
+      ],
+      "study_streak": 18,
+      "preferred_language": "sv",
+      "achievements": [
+        "premium_member",
+        "study_streak_20",
+        "course_completed_7"
+      ]
+    },
+    {
+      "id": 29441,
+      "cio_id": "i85k8469n006i16170",
+      "email": "alexander.pettersson@hkr.se",
+      "first_name": "Alexander",
+      "last_name": "Pettersson",
+      "onboarded": false,
+      "premium": false,
+      "admin": false,
+      "assistant": false,
+      "credits": 0,
+      "enrollment_year": 2024,
+      "environment": "production",
+      "school_id": 808,
+      "school_name": "Högskolan Kristianstad",
+      "program_id": 8085,
+      "program_name": "Kandidatprogram i datavetenskap",
+      "created_at": 1735689600,
+      "_created_in_customerio_at": 1735689611,
+      "last_login": 1735689600,
+      "version": "11aa51aba14771580601aa4aba0a8864410ba7771",
+      "anonymous_id": "k5594160-in71-2101-i5l7-0m09518831i9",
+      "recent_materials": [],
+      "study_streak": 0,
+      "preferred_language": "sv",
+      "onboarding_step": "course_selection",
+      "signup_source": "google_ads"
+    },
+    {
+      "id": 29442,
+      "cio_id": "j96l9570o117j27281",
+      "email": "lisa.olsson@hv.se",
+      "first_name": "Lisa",
+      "last_name": "Olsson",
+      "onboarded": true,
+      "premium": false,
+      "admin": false,
+      "assistant": true,
+      "credits": 60,
+      "enrollment_year": 2022,
+      "environment": "production",
+      "school_id": 909,
+      "school_name": "Högskolan Väst",
+      "program_id": 9096,
+      "program_name": "Kandidatprogram i omvårdnad",
+      "created_at": 1661990400,
+      "_created_in_customerio_at": 1661990411,
+      "last_login": 1735689600,
+      "version": "00aa40aba03660469490aa3aba9975530aa6660",
+      "anonymous_id": "l6605271-jo82-3212-j6m8-1n10629942j0",
+      "recent_materials": [
+        {
+          "title": "Grundläggande omvårdnad",
+          "type": "course",
+          "last_accessed": 1735689600
+        },
+        {
+          "title": "Medicin för sjuksköterskor",
+          "type": "flashcards",
+          "last_accessed": 1735603200
+        }
+      ],
+      "study_streak": 5,
+      "preferred_language": "sv",
+      "assistant_permissions": [
+        "content_moderation",
+        "student_support"
+      ]
+    }
+  ],
+  "test_scenarios": {
+    "new_user_onboarding": {
+      "user_ids": [29435, 29441],
+      "description": "Users who haven't completed onboarding"
+    },
+    "premium_users": {
+      "user_ids": [29434, 29436, 29438, 29440],
+      "description": "Users with premium subscriptions"
+    },
+    "at_risk_users": {
+      "user_ids": [29437, 29439],
+      "description": "Users who haven't been active recently"
+    },
+    "high_achievers": {
+      "user_ids": [29434, 29436, 29440],
+      "description": "Users with high study streaks and achievements"
+    },
+    "admin_users": {
+      "user_ids": [29436],
+      "description": "Users with admin privileges"
+    },
+    "assistant_users": {
+      "user_ids": [29435, 29442],
+      "description": "Users with assistant privileges"
+    },
+    "different_schools": {
+      "kth": [29433],
+      "stockholm_university": [29434],
+      "chalmers": [29435],
+      "gothenburg_university": [29436],
+      "lulea_tech": [29437],
+      "umea_university": [29438],
+      "linkoping_university": [29439],
+      "malardalen_university": [29440],
+      "kristianstad_university": [29441],
+      "hogskolan_vast": [29442]
+    },
+    "study_programs": {
+      "engineering": [29433, 29435, 29437],
+      "psychology": [29434],
+      "law": [29436],
+      "medicine": [29438],
+      "mathematics": [29439],
+      "business": [29440],
+      "computer_science": [29441],
+      "nursing": [29442]
+    }
+  }
+}

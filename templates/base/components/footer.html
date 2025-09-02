@@ -1,0 +1,60 @@
+<!-- Footer Component : BEGIN -->
+<tr>
+    <td style="background-color: #ffffff; padding: 0 20px 64px 20px;" class="darkmode-bg">
+        <table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%">
+            <tr>
+                <td class="content-container footer" style="background-color: #F9FAFB; border-radius: 34px; padding: 40px 40px 40px 40px; font-family: 'proxima-nova', sans-serif; font-size: 12px; font-weight: 400; line-height: 20px; color: #575f6a; text-align: center;">
+                    
+                    <!-- Social Icons : BEGIN -->
+                    <p style="margin: 0 0 24px 0;">
+                        <a href="https://twitter.com/kollinse" style="text-decoration: none; margin: 0 10px;">
+                            <img src="https://via.placeholder.com/32x32/575f6a/FFFFFF?text=X" alt="X (Twitter)" width="32" height="32">
+                        </a>
+                        <a href="https://linkedin.com/company/kollinse" style="text-decoration: none; margin: 0 10px;">
+                            <img src="https://via.placeholder.com/32x32/575f6a/FFFFFF?text=L" alt="LinkedIn" width="32" height="32">
+                        </a>
+                        <a href="https://instagram.com/kollinse" style="text-decoration: none; margin: 0 10px;">
+                            <img src="https://via.placeholder.com/32x32/575f6a/FFFFFF?text=I" alt="Instagram" width="32" height="32">
+                        </a>
+                        <a href="https://youtube.com/kollinse" style="text-decoration: none; margin: 0 10px;">
+                            <img src="https://via.placeholder.com/32x32/575f6a/FFFFFF?text=Y" alt="YouTube" width="32" height="32">
+                        </a>
+                    </p>
+                    <!-- Social Icons : END -->
+                    
+                    <!-- Links : BEGIN -->
+                    <p style="margin: 0 0 6px 0;">
+                        <a href="https://kollin.se/login" style="color: #86002A; font-weight: 400; text-decoration: none;">Logga in på Kollin</a>
+                        <span>&nbsp;&bull;&nbsp;</span>
+                        <a href="{{ unsubscribe_url }}" style="color: #86002A; font-weight: 400; text-decoration: none;">Avsluta prenumeration</a>
+                    </p>
+                    
+                    <p style="margin: 0 0 6px 0;">
+                        <a href="https://kollin.se/privacy" style="color: #86002A; font-weight: 400; text-decoration: none;">Integritetspolicy</a>
+                        <span>&nbsp;&bull;&nbsp;</span>
+                        <a href="https://kollin.se/terms" style="color: #86002A; font-weight: 400; text-decoration: none;">Användarvillkor</a>
+                        <span>&nbsp;&bull;&nbsp;</span>
+                        <a href="mailto:contact@kollin.io" style="color: #86002A; font-weight: 400; text-decoration: none;">Kontakta oss</a>
+                    </p>
+                    <!-- Links : END -->
+                    
+                    <!-- Company Information : BEGIN -->
+                    <p style="margin: 0 0 6px 0;">
+                        Crash Course Sverige AB &nbsp;&bull;&nbsp; Org.nr: 559039-3483<br>
+                        St Göransgatan 63, 112 38 Stockholm
+                    </p>
+                    
+                    <p style="margin: 0;">
+                        Du får detta meddelande eftersom du är registrerad användare på Kollin.
+                        {% if customer.first_name %}
+                        Hej {{ customer.first_name }}, vi hoppas att dina studier går bra!
+                        {% endif %}
+                    </p>
+                    <!-- Company Information : END -->
+                    
+                </td>
+            </tr>
+        </table>
+    </td>
+</tr>
+<!-- Footer Component : END -->

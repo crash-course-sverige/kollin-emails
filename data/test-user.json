@@ -1,0 +1,20 @@
+{
+  "customer": {
+    "id": 12345,
+    "first_name": "Kristofer",
+    "last_name": "Espinosa",
+    "email": "kristofer@kollin.io",
+    "school_name": "Kungliga Tekniska högskolan",
+    "program_name": "Civilingenjörsutbildning i datateknik",
+    "enrollment_year": 2023,
+    "premium": false,
+    "onboarded": false,
+    "credits": 45,
+    "study_streak": 7,
+    "created_at": 1704067200,
+    "last_login": 1735689600,
+    "admin": false,
+    "assistant": false,
+    "environment": "production"
+  }
+}
