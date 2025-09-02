@@ -262,20 +262,23 @@ Use the test scenarios in `data/kollin-mock-users.json`:
 ### Setup
 ```bash
 pnpm install
-pnpm dev  # Start development server
+pnpm dev  # Start development server (TypeScript)
 ```
 
 ### Code Quality
 ```bash
-pnpm lint        # Check and fix JavaScript issues
+pnpm lint        # Check and fix TypeScript/JavaScript issues
+pnpm type-check  # Check TypeScript types without building
+pnpm build       # Build TypeScript to JavaScript
 pnpm format      # Format all files with Prettier
 pnpm format:check # Check if files are properly formatted
 ```
 
 ### Before Committing
-1. Run `pnpm lint` to fix any code issues
-2. Run `pnpm format` to ensure consistent formatting
-3. Test your email templates with the dev server
+1. Run `pnpm type-check` to ensure TypeScript types are correct
+2. Run `pnpm lint` to fix any code issues
+3. Run `pnpm format` to ensure consistent formatting
+4. Test your email templates with the dev server
 
 ## 🤝 Contributing
 

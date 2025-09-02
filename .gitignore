@@ -75,6 +75,11 @@ jspm_packages/
 .nuxt
 dist
 
+# TypeScript build outputs
+dist/
+*.tsbuildinfo
+*.d.ts.map
+
 # Gatsby files
 .cache/
 public

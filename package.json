@@ -4,8 +4,8 @@
   "description": "Email marketing templates and automation for Kollin",
   "main": "tools/email-sender.js",
   "scripts": {
-    "dev": "node tools/dev-server.js",
-    "start": "node tools/dev-server.js",
+    "dev": "ts-node tools/dev-server.ts",
+    "start": "ts-node tools/dev-server.ts",
     "serve": "python3 -m http.server 8080",
     "serve-simple": "python3 -m http.server 3000",
     "send-email": "node tools/email-sender.js",
@@ -16,7 +16,9 @@
     "deploy-welcome": "node tools/email-import-deploy.js output/drafts/welcome-email-customerio-template.liquid db3f294e-ab35-4616-9ab3-51d60447414e@import.customer.io",
     "deploy-welcome-optimized": "node tools/email-import-deploy.js output/ready/welcome-email-customerio-optimized.liquid db3f294e-ab35-4616-9ab3-51d60447414e@import.customer.io",
     "deploy-welcome-fixed": "node tools/email-import-deploy.js output/ready/welcome-email-customerio-fixed.liquid db3f294e-ab35-4616-9ab3-51d60447414e@import.customer.io",
-    "lint": "eslint tools/ --fix",
+    "lint": "eslint tools/ --ext .ts,.js --fix",
+    "build": "tsc",
+    "type-check": "tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
@@ -29,7 +31,14 @@
   },
   "devDependencies": {
     "prettier": "^3.1.1",
-    "eslint": "^8.56.0"
+    "eslint": "^8.56.0",
+    "typescript": "^5.3.3",
+    "@typescript-eslint/eslint-plugin": "^6.17.0",
+    "@typescript-eslint/parser": "^6.17.0",
+    "@types/node": "^20.10.6",
+    "@types/express": "^4.17.21",
+    "@types/nodemailer": "^6.4.14",
+    "ts-node": "^10.9.2"
   },
   "keywords": [
     "email",
