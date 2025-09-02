@@ -257,6 +257,26 @@ Use the test scenarios in `data/kollin-mock-users.json`:
 - Monitor unsubscribe rates
 - Analyze user feedback
 
+## 🛠️ Development
+
+### Setup
+```bash
+pnpm install
+pnpm dev  # Start development server
+```
+
+### Code Quality
+```bash
+pnpm lint        # Check and fix JavaScript issues
+pnpm format      # Format all files with Prettier
+pnpm format:check # Check if files are properly formatted
+```
+
+### Before Committing
+1. Run `pnpm lint` to fix any code issues
+2. Run `pnpm format` to ensure consistent formatting
+3. Test your email templates with the dev server
+
 ## 🤝 Contributing
 
 When adding new features or campaigns:

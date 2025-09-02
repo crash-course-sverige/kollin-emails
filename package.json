@@ -15,7 +15,10 @@
     "deploy-to-customerio": "node tools/email-import-deploy.js",
     "deploy-welcome": "node tools/email-import-deploy.js output/drafts/welcome-email-customerio-template.liquid db3f294e-ab35-4616-9ab3-51d60447414e@import.customer.io",
     "deploy-welcome-optimized": "node tools/email-import-deploy.js output/ready/welcome-email-customerio-optimized.liquid db3f294e-ab35-4616-9ab3-51d60447414e@import.customer.io",
-    "deploy-welcome-fixed": "node tools/email-import-deploy.js output/ready/welcome-email-customerio-fixed.liquid db3f294e-ab35-4616-9ab3-51d60447414e@import.customer.io"
+    "deploy-welcome-fixed": "node tools/email-import-deploy.js output/ready/welcome-email-customerio-fixed.liquid db3f294e-ab35-4616-9ab3-51d60447414e@import.customer.io",
+    "lint": "eslint tools/ --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "nodemailer": "^6.9.8",
@@ -25,7 +28,8 @@
     "express": "^4.18.2"
   },
   "devDependencies": {
-    "prettier": "^3.1.1"
+    "prettier": "^3.1.1",
+    "eslint": "^8.56.0"
   },
   "keywords": [
     "email",
